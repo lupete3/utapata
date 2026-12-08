@@ -4,6 +4,15 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Fusion dans `main`
+
+- La branche `feature/interface-publique` (interface publique + import des 43 pharmacies) est fusionnée dans `main` avec un commit de fusion (`git merge --no-ff`, commit `7736058`).
+- Les 43 tests passent sur `main`.
+- La branche, entièrement fusionnée, a été supprimée (`git branch -d`).
+- Aucune Pull Request : il n'y a pas encore de dépôt distant. La relecture par un autre membre se fera dès que le dépôt partagé existera (voir [GIT.md](GIT.md)).
+
+---
+
 ## 2026-12-08 — Import des pharmacies de la prospection Google Maps
 
 - **Quoi** : les fiches de démonstration sont remplacées par les pharmacies du fichier `maps-prospect-all-20261208-1357.csv` (export de prospection Google Maps, recherche « pharmacie » à Bukavu, 46 lignes).
