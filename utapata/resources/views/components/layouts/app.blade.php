@@ -12,6 +12,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0f6f7e">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <title>{{ $title ?? 'Utapata' }}</title>
     <meta name="description" content="{{ $description ?? __('Trouvez une pharmacie près de vous à Bukavu : distance, itinéraire, téléphone et WhatsApp.') }}">
     <link rel="canonical" href="{{ $alternateUrls[app()->getLocale()] }}">
@@ -40,9 +43,10 @@
     <header class="sticky top-0 z-[1000] border-b border-line bg-white/95 backdrop-blur">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
             <a href="{{ route('home') }}" class="flex items-center gap-2" aria-label="Utapata — {{ __('accueil') }}">
-                <svg class="size-8 text-lake-600" viewBox="0 0 32 32" aria-hidden="true">
-                    <path fill="currentColor" d="M16 2c-6.1 0-11 4.8-11 10.8C5 21 16 30 16 30s11-9 11-17.2C27 6.8 22.1 2 16 2Z"/>
-                    <path fill="#fff" d="M14.5 8h3v3.5H21v3h-3.5V18h-3v-3.5H11v-3h3.5z"/>
+                {{-- Logo Utapata : repère de carte avec un « u » (docs/brand/CHARTE.md). --}}
+                <svg class="size-9 text-lake-600" viewBox="0 0 64 64" aria-hidden="true">
+                    <path fill="currentColor" d="M32 4C19.8 4 10 13.6 10 25.6 10 41 32 60 32 60s22-19 22-34.4C54 13.6 44.2 4 32 4Z"/>
+                    <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" d="M23 16v10a9 9 0 0 0 18 0V16"/>
                 </svg>
                 <span class="leading-none">
                     <span class="block text-lg font-extrabold tracking-tight text-lake-800">utapata</span>

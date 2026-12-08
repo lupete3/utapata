@@ -4,6 +4,25 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Logo (branche `feature/logo`)
+
+- **Demande** : un logo simple et parlant, valable aussi pour les secteurs qui viendront après les pharmacies.
+- **Trois pistes** dessinées en SVG et comparées à 128, 48, 32 et 16 px, sur fond clair et sur fond foncé (`docs/brand/comparaison.html`) :
+  - A, « U » repère : original, mais illisible à 16 px ;
+  - B, loupe-repère : l'idée de loupe ne se voit pas, on ne voit qu'un repère générique ;
+  - **C, repère avec un « u » : retenue.** Elle se comprend tout de suite, reste nette à 16 px et ne dépend d'aucun secteur.
+- **Fichiers créés** dans `utapata/public` : `images/logo-mark.svg`, `images/logo-mark-white.svg`, `favicon.svg`, `favicon.ico` (remplace celui de Laravel), `apple-touch-icon.png`, `images/app-icon.svg`, `images/icon-192.png`, `images/icon-512.png`.
+- **Génération des PNG** : Edge en mode sans fenêtre (`msedge --headless=new --screenshot`) à partir des SVG, puis Pillow pour le `.ico` multi-tailles.
+- **Intégration** :
+  - l'en-tête du site affiche le nouveau repère (à la place de la croix de pharmacie) ;
+  - le `<head>` déclare `favicon.ico`, `favicon.svg` et `apple-touch-icon.png` ;
+  - le panneau Filament utilise `favicon.svg`.
+- Les icônes 192/512 serviront au manifest de la PWA (étape suivante).
+- Charte complète (couleurs, fichiers, règles d'usage) : [brand/CHARTE.md](brand/CHARTE.md).
+- Vérifié : tous les fichiers d'icônes sont servis (HTTP 200), le logo s'affiche dans l'en-tête, les 43 tests passent.
+
+---
+
 ## 2026-12-08 — Fusion dans `main`
 
 - La branche `feature/interface-publique` (interface publique + import des 43 pharmacies) est fusionnée dans `main` avec un commit de fusion (`git merge --no-ff`, commit `7736058`).
