@@ -4,6 +4,61 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Interface publique (branche `feature/interface-publique`)
+
+### Ce qui a été construit
+| Page | Adresse | Contenu |
+|---|---|---|
+| Accueil | `/fr`, `/sw`, `/en` (`/` redirige selon la langue du navigateur) | Recherche sans accents (nom, quartier, repère), filtre par commune, liste triée par distance après « Me localiser », carte avec marqueurs (bleu = vérifiée, orange = non vérifiée), bouton « Ajouter une pharmacie » |
+| Fiche | `/fr/pharmacie/ibanda/pharmacie-la-grace` | Badge vérifiée/non vérifiée, distance, repère, boutons Itinéraire / Appeler / WhatsApp / Partager, lien `geo:` (autre appli de cartes), mini-carte, horaires, date de mise à jour, formulaire « Signaler un problème » |
+| Ajout | `/fr/ajouter` | Nom, ville, commune obligatoires ; quartiers filtrés par commune ; « Prendre ma position » (GPS, avec la précision affichée) ou point placé en touchant la carte ; écran « Cette pharmacie existe peut-être déjà » si doublon à moins de 50 m |
+
+- L'adresse d'une fiche contient la catégorie au singulier (`/pharmacie/`), car c'est le slug de la catégorie. Une mauvaise commune dans l'adresse redirige (301) vers la bonne.
+- Une fiche masquée renvoie une page 404.
+
+### Fichiers principaux
+- Routes : `routes/web.php` (préfixe `{locale}` limité à `fr|sw|en`).
+- Middlewares : `SetLocale` (langue depuis l'URL, langue implicite pour `route()`), `EnsureDeviceId` (cookie anonyme `utapata_device` de 2 ans ; seule une empreinte HMAC est enregistrée).
+- Contrôleurs : `HomeController`, `BusinessController` (show, create, store), `ReportController`.
+- Validation : `StoreBusinessRequest`, `StoreReportRequest`, avec messages traduits.
+- Vues : `components/layouts/app.blade.php`, `home.blade.php`, `businesses/show.blade.php`, `businesses/create.blade.php`.
+- JavaScript : `resources/js/app.js` (composants Alpine), `geo.js` (distance Haversine, format « 350 m / 1,2 km », recherche sans accents), `map.js` (Leaflet).
+- Traductions : `lang/en.json`, `lang/sw.json` (100 textes). Les clés sont les textes français.
+- Modèle `Business` : ajout de `publicUrl()`, `telUrl()`, `whatsappUrl()` et `internationalNumber()` (« 099… » devient « +24399… »).
+
+### Choix techniques
+- **Leaflet chargé à la demande** : sur téléphone, la carte n'est téléchargée qu'en ouvrant l'onglet « Carte ». Sur ordinateur, elle s'affiche à côté de la liste.
+- **Poids de la page d'accueil** (compressé) : CSS 5,5 Ko + JS 21,5 Ko. Leaflet ajoute ≈ 47 Ko seulement quand une carte s'affiche.
+- **Police système** au lieu d'une police web (rien à télécharger) : la police Instrument Sans a été retirée de `vite.config.js`.
+- **Marqueurs dessinés en CSS** : aucune image à charger.
+- Liste des pharmacies **intégrée à la page** en JSON : pas de requête supplémentaire. Elle sera mise en cache pour le hors ligne à l'étape PWA.
+- **Anti-abus** : champ piège invisible (`website`), limite de 10 ajouts/heure par appareil (30 par IP), 20 signalements/heure par appareil (60 par IP), un seul signalement par appareil, par fiche et par motif.
+- **SEO** : balises `hreflang` vers les 3 langues, `canonical`, `description`, données structurées schema.org `Pharmacy` sur chaque fiche, liste de liens dans `<noscript>`.
+- Tailwind 4 : composants (`btn-primary`, `field`…) déclarés avec `@utility` (la v4 refuse `@apply` sur une classe maison). Les sources `storage/framework/views` ont été retirées : elles ajoutaient les classes de Filament (CSS passé de 51 Ko à 25 Ko).
+- Dépendances npm ajoutées : `alpinejs` 3.17, `leaflet` 1.9 (prévues par la décision D3).
+
+### Données de démonstration
+```powershell
+php artisan db:seed --class=DemoBusinessSeeder
+```
+8 pharmacies **fictives**, marquées « (démo) », pour tester en local. Le seeder refuse de tourner en production et n'est pas appelé par `DatabaseSeeder`.
+
+### Prévisualisation
+`.claude/launch.json` (racine) lance `php utapata/artisan serve` pour le navigateur intégré de Claude Code.
+
+### Tests
+- 5 nouveaux fichiers : `PublicHomeTest`, `PublicBusinessPageTest`, `AddBusinessTest`, `ReportBusinessTest`, `TranslationsTest` (vérifie que chaque texte existe en swahili et en anglais). Le test d'exemple de Laravel a été supprimé.
+- **40 tests, tous verts.**
+- Vérifié à la main dans le navigateur (ordinateur et téléphone 375 px) : liste, recherche, filtres, onglet carte, fiche en swahili, formulaire, écran de doublon, point placé sur la carte. Aucune erreur dans la console.
+- Corrigé pendant la vérification : les coordonnées tapées à la main ne déplaçaient pas le point sur la carte.
+
+### À faire / à vérifier
+- **Traductions swahilies à faire relire** par un locuteur (swahili du Congo).
+- Serveur de tuiles OpenStreetMap : il convient au lancement, mais sa politique d'usage limite le trafic. Au-delà, prévoir un fournisseur de tuiles.
+- Étape suivante : PWA (manifest, service worker, liste hors ligne), actions de modération dans Filament.
+
+---
+
 ## 2026-12-08 — Mise sous Git
 
 - **Quoi** : dépôt Git unique à la racine `business-seo/` (documentation + code), branche `main`.

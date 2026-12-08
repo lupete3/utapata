@@ -160,6 +160,53 @@ class Business extends Model
     }
 
     /**
+     * Adresse publique de la fiche (/fr/pharmacie/ibanda/pharmacie-la-grace), dans la langue courante.
+     */
+    public function publicUrl(?string $locale = null): string
+    {
+        return route('businesses.show', [
+            'locale' => $locale ?? app()->getLocale(),
+            'category' => $this->category->slug,
+            'commune' => $this->commune->slug,
+            'business' => $this->slug,
+        ]);
+    }
+
+    /**
+     * Numéro au format international sans espaces (243…) : un numéro local « 099… » devient « 24399… ».
+     */
+    public static function internationalNumber(?string $number): ?string
+    {
+        $digits = preg_replace('/\D/', '', (string) $number) ?? '';
+
+        if ($digits === '') {
+            return null;
+        }
+
+        return str_starts_with($digits, '0') ? '243'.substr($digits, 1) : $digits;
+    }
+
+    /**
+     * Lien d'appel téléphonique (null si pas de numéro).
+     */
+    public function telUrl(): ?string
+    {
+        $number = static::internationalNumber($this->phone);
+
+        return $number === null ? null : "tel:+{$number}";
+    }
+
+    /**
+     * Lien de discussion WhatsApp (null si pas de numéro WhatsApp).
+     */
+    public function whatsappUrl(): ?string
+    {
+        $number = static::internationalNumber($this->whatsapp);
+
+        return $number === null ? null : "https://wa.me/{$number}";
+    }
+
+    /**
      * Lien d'itinéraire Google Maps vers la fiche (null si pas de position).
      */
     public function directionsUrl(): ?string

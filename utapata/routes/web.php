@@ -1,7 +1,31 @@
 <?php
 
+use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ReportController;
+use App\Http\Middleware\EnsureDeviceId;
+use App\Http\Middleware\SetLocale;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn (Request $request) => redirect()->route('home', ['locale' => SetLocale::preferredFrom($request)]));
+
+Route::prefix('{locale}')
+    ->where(['locale' => implode('|', array_keys(SetLocale::SUPPORTED))])
+    ->middleware([SetLocale::class, EnsureDeviceId::class])
+    ->group(function (): void {
+        Route::get('/', HomeController::class)->name('home');
+
+        Route::get('/ajouter', [BusinessController::class, 'create'])->name('businesses.create');
+        Route::post('/ajouter', [BusinessController::class, 'store'])
+            ->middleware('throttle:contributions')
+            ->name('businesses.store');
+
+        Route::post('/fiche/{business}/signaler', [ReportController::class, 'store'])
+            ->middleware('throttle:reports')
+            ->name('businesses.report');
+
+        Route::get('/{category:slug}/{commune:slug}/{business:slug}', [BusinessController::class, 'show'])
+            ->withoutScopedBindings()
+            ->name('businesses.show');
+    });
