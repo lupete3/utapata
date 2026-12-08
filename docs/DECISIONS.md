@@ -23,3 +23,11 @@ Chaque décision importante est notée ici avec sa date, ce qui a été choisi, 
 | D17 | 2026-12-08 | **MySQL** aussi pour les tests (`utapata_testing`) | Calcul de distance impossible sous SQLite ; même moteur qu'en production | SQLite en mémoire |
 | D18 | 2026-12-08 | Code dans `business-seo/utapata/`, documentation dans `business-seo/docs/` | Séparer le code de la documentation | — |
 | D19 | 2026-12-08 | Dates stockées en **UTC**, affichées en heure de Bukavu | Standard, évite les erreurs de fuseau | — |
+| D20 | 2026-12-08 | Adresse des fiches : `/{langue}/{catégorie}/{commune}/{slug}` (ex. `/fr/pharmacie/ibanda/pharmacie-la-grace`), redirection 301 si la commune ne correspond pas | Une seule forme d'URL pour tous les secteurs ; bonne pour le référencement | `/pharmacies/` en dur |
+| D21 | 2026-12-08 | Leaflet **chargé à la demande** (onglet Carte sur téléphone) | Économise ≈ 47 Ko par visite sur les petits forfaits | Carte toujours chargée |
+| D22 | 2026-12-08 | **Police système**, pas de police web | Rien à télécharger, affichage immédiat | Instrument Sans (police par défaut de Laravel) |
+| D23 | 2026-12-08 | Contributions anonymes identifiées par un **cookie d'appareil**, dont seule l'empreinte HMAC est stockée | Limiter les abus et compter un signalement par appareil, sans données personnelles | Compte obligatoire ; adresse IP seule |
+| D24 | 2026-12-08 | Détection des doublons **côté serveur** à l'envoi du formulaire | Marche aussi sans JavaScript, une seule logique testée | Vérification en direct pendant la saisie |
+| D25 | 2026-12-08 | Liste des pharmacies **intégrée à la page** en JSON | Pas de requête supplémentaire ; base du mode hors ligne | API JSON séparée (à créer si l'appli Play Store en a besoin) |
+| D26 | 2026-12-08 | Données de départ : **pharmacies de la prospection Google Maps** (43), importées « Non vérifiées », commune déduite par OpenStreetMap | Remplir la carte tout de suite avec de vraies pharmacies, en attendant la collecte sur le terrain | Garder des fiches fictives ; saisie manuelle complète |
+| D27 | 2026-12-08 | L'import **ne modifie jamais une fiche existante** et le CSV brut n'est pas versionné | Protéger les corrections faites à la main ; ne pas diffuser les données de prospection | Écraser à chaque import |

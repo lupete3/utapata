@@ -10,7 +10,7 @@ business-seo/
     ├── app/Enums/          statuts, motifs, rôles, moyens de paiement
     ├── app/Models/         modèles et règles métier
     ├── app/Filament/       panneau d'administration (/admin)
-    ├── database/           migrations, factories, seeders
+    ├── database/           migrations, factories, seeders, data/ (pharmacies importées)
     └── tests/Feature/      tests automatiques
 ```
 
@@ -19,7 +19,7 @@ business-seo/
 | Framework | Laravel | 13.45 |
 | Administration | Filament (avec Livewire, admin seulement) | 5.12 |
 | Base de données | MySQL | 8.4 |
-| Front public (à venir) | Blade + Alpine.js + Leaflet, PWA | — |
+| Front public | Blade + Alpine.js + Leaflet (PWA à venir) | Alpine 3.17, Leaflet 1.9 |
 | CSS / build | Tailwind CSS 4, Vite 8 | — |
 | Aide IA | Laravel Boost (dev) | 2.11 |
 
@@ -70,8 +70,30 @@ quartiers ──┘        │
 | Accès à `/admin` réservé aux admins et modérateurs | `User::canAccessPanel()` | `AdminPanelAccessTest` |
 | Prix du premium : 2 $/mois | `Payment::MONTHLY_PRICE_USD` | — |
 
+## Pages publiques
+
+| Route | Nom | Contrôleur |
+|---|---|---|
+| `GET /` | — | redirige vers `/fr`, `/sw` ou `/en` selon le navigateur |
+| `GET /{locale}` | `home` | `HomeController` |
+| `GET /{locale}/ajouter` | `businesses.create` | `BusinessController@create` |
+| `POST /{locale}/ajouter` | `businesses.store` | `BusinessController@store` (limite `contributions`) |
+| `POST /{locale}/fiche/{business}/signaler` | `businesses.report` | `ReportController@store` (limite `reports`) |
+| `GET /{locale}/{category}/{commune}/{business}` | `businesses.show` | `BusinessController@show` |
+
+Middlewares du groupe : `SetLocale` puis `EnsureDeviceId`. Grâce à `URL::defaults`, `route('home')` n'a pas besoin du paramètre `locale`.
+
+### JavaScript (`resources/js`)
+| Fichier | Rôle | Chargé |
+|---|---|---|
+| `app.js` | Composants Alpine `directory` (accueil), `businessPage` (fiche), `addBusinessForm` (ajout) | sur toutes les pages |
+| `geo.js` | Distance Haversine, format des distances, recherche sans accents, géolocalisation | avec `app.js` |
+| `map.js` | Cartes Leaflet : accueil, mini-carte, sélection d'un point | à la demande (import dynamique) |
+
+Les textes utilisés par le JavaScript sont passés par `window.utapata.strings` dans le layout.
+
 ## Langues
-- Interface : français par défaut (`APP_LOCALE=fr`), fichiers `lang/sw` et `lang/en` à créer avec l'interface publique.
+- Interface : la langue vient de l'URL (`/fr`, `/sw`, `/en`). Les textes sont écrits en français dans le code (`__('Itinéraire')`) et traduits dans `lang/sw.json` et `lang/en.json`. `TranslationsTest` échoue si un texte n'est pas traduit.
 - Contenu : le nom des catégories est stocké par langue (`{"fr": "Pharmacie", "sw": "Duka la dawa", "en": "Pharmacy"}`) et lu avec `Category::translatedName()`. Les fiches restent telles que saisies.
 
 ## Tests

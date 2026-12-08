@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             CommuneSeeder::class,
             AdminUserSeeder::class,
+            BukavuPharmacySeeder::class,
         ]);
     }
 }

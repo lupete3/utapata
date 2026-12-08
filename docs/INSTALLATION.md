@@ -40,12 +40,17 @@ Laragon fournit tout cela. Démarrer Laragon (bouton **Start All**) avant de con
    ```powershell
    php artisan migrate:fresh --seed
    ```
+   Cette commande crée aussi les **43 pharmacies de Bukavu** issues de la prospection Google Maps (toutes « Non vérifiées »). Pour les ajouter à une base existante sans rien effacer :
+   ```powershell
+   php artisan db:seed --class=BukavuPharmacySeeder
+   ```
 
 6. **Lancer l'application**
    ```powershell
    composer run dev
    ```
-   - Site : http://localhost:8000
+   - Site : http://localhost:8000 (redirige vers `/fr`, `/sw` ou `/en`)
+   - Sans `composer run dev`, compiler d'abord le CSS et le JS avec `npm run build`, puis lancer `php artisan serve`.
    - Administration : http://localhost:8000/admin (identifiants : `ADMIN_EMAIL` / `ADMIN_PASSWORD` du `.env`)
 
 ## Vérifier que tout marche
