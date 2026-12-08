@@ -1,0 +1,9 @@
+# Fichiers système
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Réglages locaux des éditeurs et de Claude Code
+.vscode/
+.idea/
+.claude/settings.local.json

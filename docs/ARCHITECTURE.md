@@ -1,0 +1,79 @@
+# Architecture technique — Utapata
+
+## Vue d'ensemble
+
+```
+business-seo/
+├── Cartographie des business de Bukavu — PWA Pharmacies.md   ← cahier de charges
+├── docs/                                                      ← documentation (ce dossier)
+└── utapata/                                                   ← application Laravel
+    ├── app/Enums/          statuts, motifs, rôles, moyens de paiement
+    ├── app/Models/         modèles et règles métier
+    ├── app/Filament/       panneau d'administration (/admin)
+    ├── database/           migrations, factories, seeders
+    └── tests/Feature/      tests automatiques
+```
+
+| Couche | Choix | Version |
+|---|---|---|
+| Framework | Laravel | 13.45 |
+| Administration | Filament (avec Livewire, admin seulement) | 5.12 |
+| Base de données | MySQL | 8.4 |
+| Front public (à venir) | Blade + Alpine.js + Leaflet, PWA | — |
+| CSS / build | Tailwind CSS 4, Vite 8 | — |
+| Aide IA | Laravel Boost (dev) | 2.11 |
+
+## Modèle de données
+
+```
+categories ─┐
+communes ───┼──< businesses >── users (owner_id, created_by, verified_by)
+quartiers ──┘        │
+                     ├──< contributions   (journal des ajouts et modifications)
+                     ├──< reports         (signalements)
+                     ├──< edit_suggestions(modifications proposées)
+                     ├──< claims          (revendications « C'est ma pharmacie »)
+                     └──< payments        (paiements premium)
+```
+
+### `businesses` — la fiche
+| Champ | Obligatoire | Note |
+|---|---|---|
+| `name`, `city`, `commune_id`, `category_id` | **oui** | ville par défaut : Bukavu |
+| `slug` | auto | généré depuis le nom, unique (`pharmacie-la-grace-2`) |
+| `quartier_id`, `avenue`, `landmark` | non | `landmark` = repère (« en face de… ») |
+| `latitude`, `longitude` | non | décimal à 7 chiffres (≈ 1 cm) |
+| `phone`, `whatsapp`, `email`, `opening_hours` (JSON), `description`, `photo_path` | non | |
+| `status` | auto | `unverified` (défaut), `verified`, `hidden` |
+| `owner_id` | non | rempli quand une revendication est acceptée |
+| `created_by` / `created_device_hash` | auto | utilisateur connecté, ou empreinte de l'appareil si anonyme |
+| `premium_until` | non | date de fin du premium |
+| `deleted_at` | — | suppression douce : l'admin peut restaurer |
+
+### Tables de modération
+`reports`, `edit_suggestions`, `claims` et `payments` partagent les champs `status` (`pending`, `approved`, `rejected`), `reviewed_by` et `reviewed_at`.
+
+### Utilisateurs
+`users.role` : `admin`, `moderator`, `owner`, `contributor` (défaut). `users.locale` : langue préférée (`fr` par défaut).
+
+## Règles métier codées
+
+| Règle | Où | Testée dans |
+|---|---|---|
+| Slug unique généré depuis le nom | `Business::uniqueSlug()` | `BusinessTest` |
+| Recherche par distance (Haversine, en mètres) | `Business::scopeWithinMeters()` | `BusinessTest` |
+| Doublon possible : même catégorie, nom proche (inclusion ou 80 % de similarité, sans les mots « pharmacie », « la », « de »…) et à moins de **50 m**, ou même commune sans GPS | `Business::possibleDuplicates()` | `BusinessTest` |
+| Fiches visibles par le public = non masquées | `Business::scopePubliclyVisible()` | `BusinessTest` |
+| Liens d'itinéraire Google Maps et `geo:` | `Business::directionsUrl()`, `geoUri()` | `BusinessTest` |
+| Premium actif jusqu'à la fin du jour payé | `Business::isPremium()` | `BusinessTest` |
+| **3 signalements** « fermée » ou « n'existe pas » venant de 3 appareils ou comptes différents → fiche masquée, sauf si son propriétaire la gère | `Report::hideBusinessIfThresholdReached()` (lancé à chaque nouveau signalement) | `ReportAutoHideTest` |
+| Accès à `/admin` réservé aux admins et modérateurs | `User::canAccessPanel()` | `AdminPanelAccessTest` |
+| Prix du premium : 2 $/mois | `Payment::MONTHLY_PRICE_USD` | — |
+
+## Langues
+- Interface : français par défaut (`APP_LOCALE=fr`), fichiers `lang/sw` et `lang/en` à créer avec l'interface publique.
+- Contenu : le nom des catégories est stocké par langue (`{"fr": "Pharmacie", "sw": "Duka la dawa", "en": "Pharmacy"}`) et lu avec `Category::translatedName()`. Les fiches restent telles que saisies.
+
+## Tests
+- Base dédiée MySQL `utapata_testing` (réglée dans `phpunit.xml`), vidée à chaque test (`RefreshDatabase`).
+- Pourquoi pas SQLite : la version fournie avec PHP n'a pas les fonctions `ASIN`, `RADIANS`, etc. utilisées par le calcul de distance.
