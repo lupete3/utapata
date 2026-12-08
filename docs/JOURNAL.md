@@ -4,6 +4,12 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Fusion de la PWA dans `main`
+
+- `feature/pwa` fusionnée dans `main` (`git merge --no-ff`, commit `1921d55`). Les 47 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).
+
+---
+
 ## 2026-12-08 — PWA (branche `feature/pwa`)
 
 - **But** : installer Utapata sur l'écran d'accueil et consulter la liste des pharmacies sans connexion (décision « hors ligne = la liste seulement »).
