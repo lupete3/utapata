@@ -1,0 +1,121 @@
+# Tests à chaque envoi ; sur « main », fabrication de la version de production
+# dans la branche « deploy », que hPanel (Hostinger) récupère pour utapata.com.
+# Voir docs/DEPLOIEMENT.md.
+
+name: Tests et déploiement
+
+on:
+  push:
+    branches-ignore: [deploy]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: utapata
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: utapata_testing
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, zip, intl, bcmath
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: utapata/package-lock.json
+
+      - name: Dépendances
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          npm ci
+
+      - name: Préparation
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          npm run build
+
+      - name: Tests
+        run: php artisan test --compact
+
+  deploy:
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, zip, intl, bcmath
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: utapata/package-lock.json
+
+      - name: Dépendances (pour compiler et publier les fichiers de Filament)
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          npm ci
+
+      - name: Version de production
+        run: php deploy/build-release.php --dir="$RUNNER_TEMP/release"
+
+      - name: Mise à jour de la branche deploy
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DEPLOY_DIR="$RUNNER_TEMP/deploy"
+          if git ls-remote --exit-code --heads origin deploy >/dev/null; then
+            git fetch origin deploy
+            git worktree add -B deploy "$DEPLOY_DIR" origin/deploy
+            cd "$DEPLOY_DIR"
+          else
+            git worktree add --detach "$DEPLOY_DIR"
+            cd "$DEPLOY_DIR"
+            git checkout --orphan deploy
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/release/." .
+          git add --all --force .
+          if git diff --cached --quiet; then
+            echo "Rien n'a changé."
+            exit 0
+          fi
+          git commit -q -m "Déploiement de ${GITHUB_SHA::7}"
+          git push origin deploy
