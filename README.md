@@ -9,6 +9,7 @@ PWA pour trouver les pharmacies de Bukavu (puis d'autres commerces), avec la dis
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, modèle de données, règles métier |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Registre des décisions et de leurs raisons |
 | [docs/JOURNAL.md](docs/JOURNAL.md) | Journal de bord : chaque étape réalisée |
+| [docs/GIT.md](docs/GIT.md) | Branches, commits, Pull Requests |
 
 Le code de l'application est dans [`utapata/`](utapata/).
 

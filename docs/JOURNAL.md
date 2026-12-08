@@ -4,6 +4,23 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Mise sous Git
+
+- **Quoi** : dépôt Git unique à la racine `business-seo/` (documentation + code), branche `main`.
+- **Pourquoi** : 3 personnes vont travailler sur le même code ; il faut un historique et un moyen de partager.
+```powershell
+git init -b main
+git add -A
+git commit -m "Mise en place du projet Utapata"
+```
+- `.gitignore` racine ajouté (fichiers système, réglages locaux des éditeurs et de Claude Code). Celui de `utapata/` exclut déjà `.env`, `vendor/`, `node_modules/` et les fichiers compilés.
+- Vérifié avant le commit : 180 fichiers, aucun `.env`, aucune dépendance, `ADMIN_PASSWORD` vide dans `.env.example`.
+- Premier commit : `596bd22`.
+- Règles de travail (branches, commits, Pull Requests) : voir [GIT.md](GIT.md).
+- **Reste à faire** : créer le dépôt distant privé (GitHub ou GitLab), y inviter les 2 autres membres, protéger `main`.
+
+---
+
 ## 2026-12-08 — Mise en place du projet
 
 ### 1. Cahier de charges v2
@@ -82,7 +99,7 @@ php artisan test --compact
 - Code formaté avec Pint (`vendor/bin/pint --dirty --format agent`).
 
 ### Prochaines étapes
-1. Mettre le projet sous Git (dépôt partagé entre les 3 membres).
+1. ~~Mettre le projet sous Git~~ (fait, voir plus haut) ; reste le dépôt distant partagé.
 2. Interface publique : carte Leaflet, liste triée par distance, fiche, ajout ouvert avec détection des doublons.
 3. Fichiers de langue `lang/fr`, `lang/sw`, `lang/en`.
 4. PWA : manifest, service worker, liste hors ligne (IndexedDB).
