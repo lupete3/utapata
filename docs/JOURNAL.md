@@ -4,6 +4,12 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Fusion du logo dans `main`
+
+- `feature/logo` fusionnée dans `main` (`git merge --no-ff`, commit `97a8493`). Les 43 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).
+
+---
+
 ## 2026-12-08 — Logo (branche `feature/logo`)
 
 - **Demande** : un logo simple et parlant, valable aussi pour les secteurs qui viendront après les pharmacies.
