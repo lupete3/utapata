@@ -15,6 +15,11 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ route('manifest') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Utapata">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>{{ $title ?? 'Utapata' }}</title>
     <meta name="description" content="{{ $description ?? __('Trouvez une pharmacie près de vous à Bukavu : distance, itinéraire, téléphone et WhatsApp.') }}">
     <link rel="canonical" href="{{ $alternateUrls[app()->getLocale()] }}">
@@ -67,6 +72,32 @@
             </nav>
         </div>
     </header>
+
+    {{-- Bandeaux PWA : hors ligne, installation (Android/Chrome), tutoriel iPhone. --}}
+    <div x-data="appShell(@js(now()->toIso8601String()))" class="mx-auto max-w-6xl px-4">
+        <p x-cloak x-show="!online" role="status"
+           class="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+            {{ __('Hors ligne : vous voyez la dernière version enregistrée sur votre téléphone') }}<span x-show="savedAtLabel"> (<span x-text="savedAtLabel"></span>)</span>.
+        </p>
+
+        <div x-cloak x-show="canInstall" class="mt-3 flex items-center gap-3 rounded-xl border border-lake-200 bg-white px-4 py-3">
+            <img src="{{ asset('images/logo-mark.svg') }}" alt="" class="size-9 shrink-0">
+            <p class="grow text-sm">{{ __('Installez Utapata sur votre téléphone : accès rapide, même sans internet.') }}</p>
+            <button type="button" class="btn-primary shrink-0" x-on:click="install()">{{ __('Installer') }}</button>
+            <button type="button" class="shrink-0 p-1 text-xl leading-none text-muted" x-on:click="dismiss()" aria-label="{{ __('Fermer') }}">×</button>
+        </div>
+
+        <div x-cloak x-show="showIosHint" class="mt-3 flex items-start gap-3 rounded-xl border border-lake-200 bg-white px-4 py-3">
+            <img src="{{ asset('images/logo-mark.svg') }}" alt="" class="size-9 shrink-0">
+            <p class="grow text-sm">
+                <span class="font-semibold">{{ __('Installer sur iPhone') }} :</span>
+                {{ __('touchez') }}
+                <svg class="inline size-5 align-text-bottom text-lake-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="{{ __('Partager') }}"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+                {{ __('Partager, puis « Sur l’écran d’accueil ».') }}
+            </p>
+            <button type="button" class="shrink-0 p-1 text-xl leading-none text-muted" x-on:click="dismiss()" aria-label="{{ __('Fermer') }}">×</button>
+        </div>
+    </div>
 
     @if (session('status'))
         <div class="mx-auto mt-3 max-w-6xl px-4" role="status">

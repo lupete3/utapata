@@ -4,6 +4,25 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — PWA (branche `feature/pwa`)
+
+- **But** : installer Utapata sur l'écran d'accueil et consulter la liste des pharmacies sans connexion (décision « hors ligne = la liste seulement »).
+- **Manifeste** : `ManifestController`, une version par langue (`/fr/manifest.webmanifest`), icônes 192/512 du logo, couleur `#0f6f7e`, raccourci « Ajouter une pharmacie ».
+- **Service worker** (`public/sw.js`, sans dépendance) :
+  - pages : réseau d'abord, repli après 4 s sur la dernière copie, puis sur `offline.html` ;
+  - CSS, JS, images : cache d'abord ;
+  - `/admin`, `/livewire`, `/filament` jamais interceptés ;
+  - la page courante et ses fichiers `/build` sont enregistrés dès la première visite (message `cache-current-page`).
+- **Page hors ligne** `public/offline.html` en français, swahili et anglais.
+- **Bandeaux** (composant Alpine `appShell`) : hors ligne avec l'heure de la version affichée, proposition d'installation sur Android, aide pour iPhone ; un refus masque la proposition 30 jours.
+- **Sécurité du cache** : middleware `PreventCachingPersonalPages` → `no-store` sur les pages avec message flash, erreurs ou doublons.
+- **Traductions** : 7 nouveaux textes en `en.json` et `sw.json` (swahili à faire relire).
+- **Tests** : `PwaTest` (manifeste par langue, lien dans la page, service worker et page hors ligne servis, `no-store` après un ajout). 47 tests au vert.
+- **Vérifié dans le navigateur** (localhost) : service worker actif et contrôlant la page, `/fr` dans le cache des pages, CSS/JS/logo/`offline.html` dans le cache statique ; serveur arrêté, l'accueil s'affiche encore et une fiche jamais visitée montre la page hors ligne.
+- Choix expliqué : [DECISIONS.md](DECISIONS.md) D29 ; fonctionnement : [ARCHITECTURE.md](ARCHITECTURE.md#pwa-mode-hors-ligne-et-installation).
+
+---
+
 ## 2026-12-08 — Fusion du logo dans `main`
 
 - `feature/logo` fusionnée dans `main` (`git merge --no-ff`, commit `97a8493`). Les 43 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).

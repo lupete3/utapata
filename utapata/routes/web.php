@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\ReportController;
 use App\Http\Middleware\EnsureDeviceId;
+use App\Http\Middleware\PreventCachingPersonalPages;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -12,9 +14,10 @@ Route::get('/', fn (Request $request) => redirect()->route('home', ['locale' => 
 
 Route::prefix('{locale}')
     ->where(['locale' => implode('|', array_keys(SetLocale::SUPPORTED))])
-    ->middleware([SetLocale::class, EnsureDeviceId::class])
+    ->middleware([SetLocale::class, EnsureDeviceId::class, PreventCachingPersonalPages::class])
     ->group(function (): void {
         Route::get('/', HomeController::class)->name('home');
+        Route::get('/manifest.webmanifest', ManifestController::class)->name('manifest');
 
         Route::get('/ajouter', [BusinessController::class, 'create'])->name('businesses.create');
         Route::post('/ajouter', [BusinessController::class, 'store'])
