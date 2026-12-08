@@ -4,9 +4,19 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Premier envoi sur GitHub
+
+- Dépôt distant **privé** : `https://github.com/lupete3/utapata.git` (`origin`).
+- **Avant l'envoi**, contrôle des fichiers suivis : le CSV brut de prospection (`maps-prospect-all-20261208-1357.csv`) avait été commité avec l'interface publique, avant l'ajout de la règle `.gitignore`. Il a été **retiré de tout l'historique** (`git filter-branch --index-filter 'git rm --cached …'`) avant le premier envoi, conformément à la décision D27. Le fichier est conservé sur le disque et reste ignoré.
+- Conséquence : les identifiants des commits à partir de l'interface publique ont changé ; ceux cités dans ce journal ont été corrigés.
+- Envoi : `git push -u origin main`.
+- Leçon : vérifier `git ls-files` avant chaque premier envoi, et ajouter les règles `.gitignore` **avant** de déposer un fichier sensible dans le dossier.
+
+---
+
 ## 2026-12-08 — Fusion de la PWA dans `main`
 
-- `feature/pwa` fusionnée dans `main` (`git merge --no-ff`, commit `1921d55`). Les 47 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).
+- `feature/pwa` fusionnée dans `main` (`git merge --no-ff`, commit `963326b`). Les 47 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).
 
 ---
 
@@ -31,7 +41,7 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ## 2026-12-08 — Fusion du logo dans `main`
 
-- `feature/logo` fusionnée dans `main` (`git merge --no-ff`, commit `97a8493`). Les 43 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).
+- `feature/logo` fusionnée dans `main` (`git merge --no-ff`, commit `0455e8e`). Les 43 tests passent sur `main`, puis la branche a été supprimée (`git branch -d`).
 
 ---
 
@@ -56,7 +66,7 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ## 2026-12-08 — Fusion dans `main`
 
-- La branche `feature/interface-publique` (interface publique + import des 43 pharmacies) est fusionnée dans `main` avec un commit de fusion (`git merge --no-ff`, commit `7736058`).
+- La branche `feature/interface-publique` (interface publique + import des 43 pharmacies) est fusionnée dans `main` avec un commit de fusion (`git merge --no-ff`, commit `550b30a`).
 - Les 43 tests passent sur `main`.
 - La branche, entièrement fusionnée, a été supprimée (`git branch -d`).
 - Aucune Pull Request : il n'y a pas encore de dépôt distant. La relecture par un autre membre se fera dès que le dépôt partagé existera (voir [GIT.md](GIT.md)).
