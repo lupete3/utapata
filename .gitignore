@@ -7,3 +7,6 @@ Desktop.ini
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Exports bruts de prospection (e-mails, téléphones) : seules les données nettoyées sont versionnées
+maps-prospect-*.csv

@@ -35,7 +35,7 @@ class HomeController extends Controller
     /**
      * Version compacte d'une fiche pour la liste côté téléphone (gardée légère pour les petits forfaits).
      *
-     * @return array{id: int, name: string, url: string, commune: string, communeSlug: string, quartier: ?string, landmark: ?string, lat: ?float, lng: ?float, tel: ?string, whatsapp: ?string, directions: ?string, verified: bool, premium: bool}
+     * @return array{id: int, name: string, url: string, commune: string, communeSlug: string, quartier: ?string, avenue: ?string, landmark: ?string, lat: ?float, lng: ?float, tel: ?string, whatsapp: ?string, directions: ?string, verified: bool, premium: bool}
      */
     private function toDirectoryItem(Business $business): array
     {
@@ -46,6 +46,7 @@ class HomeController extends Controller
             'commune' => $business->commune->name,
             'communeSlug' => $business->commune->slug,
             'quartier' => $business->quartier?->name,
+            'avenue' => $business->avenue,
             'landmark' => $business->landmark,
             'lat' => $business->latitude === null ? null : (float) $business->latitude,
             'lng' => $business->longitude === null ? null : (float) $business->longitude,

@@ -40,7 +40,7 @@ Alpine.data('directory', () => ({
         this.items = JSON.parse(raw).map((item) => ({
             ...item,
             distance: null,
-            searchText: normalize([item.name, item.commune, item.quartier, item.landmark].filter(Boolean).join(' ')),
+            searchText: normalize([item.name, item.commune, item.quartier, item.avenue, item.landmark].filter(Boolean).join(' ')),
         }));
 
         if (window.matchMedia('(min-width: 1024px)').matches) {

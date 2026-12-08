@@ -1,0 +1,438 @@
+{
+  "source": "Export de prospection Google Maps (recherche « pharmacie », Bukavu), fichier maps-prospect-all-20261208-1357.csv",
+  "imported_at": "2026-12-08",
+  "commune_source": "Commune déduite des coordonnées avec OpenStreetMap Nominatim (champ city_district)",
+  "status": "Non vérifiées : à confirmer sur le terrain",
+  "pharmacies": [
+    {
+      "name": "Arova Pharma",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4935564,
+      "longitude": 28.8554732,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Camp TV patricee crg house",
+      "commune": "Kadutu",
+      "avenue": "Avenue de La Mission",
+      "landmark": null,
+      "latitude": -2.5123095,
+      "longitude": 28.8479715,
+      "phone": "0997 160 355",
+      "email": null
+    },
+    {
+      "name": "Care Pharma Ltd",
+      "commune": "Ibanda",
+      "avenue": "avenue patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4950179,
+      "longitude": 28.8549919,
+      "phone": "0851 325 871",
+      "email": null
+    },
+    {
+      "name": "Cosmétique Pharma du boulevard",
+      "commune": "Ibanda",
+      "avenue": "Av.Patrice Emery lumumba",
+      "landmark": null,
+      "latitude": -2.5017472,
+      "longitude": 28.8570639,
+      "phone": "0982 255 671",
+      "email": null
+    },
+    {
+      "name": "DCMP 8ème CEPAC",
+      "commune": "Ibanda",
+      "avenue": "Ave President Mobutu",
+      "landmark": null,
+      "latitude": -2.5025401,
+      "longitude": 28.8587629,
+      "phone": "0997 609 463",
+      "email": "info@dcmp8ecepac.org"
+    },
+    {
+      "name": "DCMP depôt Pharmaceutique Cepac",
+      "commune": "Ibanda",
+      "avenue": "Avenue Leopold III",
+      "landmark": null,
+      "latitude": -2.5207489,
+      "longitude": 28.8557531,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Dr pharma",
+      "commune": "Kadutu",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5171912,
+      "longitude": 28.8488025,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "ELIPHAR HEALTH CARE",
+      "commune": "Kadutu",
+      "avenue": "Avenue Industrielle",
+      "landmark": null,
+      "latitude": -2.5118016,
+      "longitude": 28.8540029,
+      "phone": "0998 056 898",
+      "email": null
+    },
+    {
+      "name": "Erick pharma",
+      "commune": "Kadutu",
+      "avenue": "Avenue de La Mission",
+      "landmark": null,
+      "latitude": -2.5123095,
+      "longitude": 28.8479715,
+      "phone": "0994 954 776",
+      "email": null
+    },
+    {
+      "name": "GBY-PHARMA",
+      "commune": "Ibanda",
+      "avenue": "Ave President Mobutu",
+      "landmark": null,
+      "latitude": -2.5033942,
+      "longitude": 28.8587971,
+      "phone": "0994 683 635",
+      "email": null
+    },
+    {
+      "name": "Ihemba Muyange",
+      "commune": "Kadutu",
+      "avenue": "Avenue de La Mission",
+      "landmark": null,
+      "latitude": -2.5122442,
+      "longitude": 28.8480262,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Intermède phar",
+      "commune": "Kadutu",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5199698,
+      "longitude": 28.8492484,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Kahala pharma Bukavu",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4937079,
+      "longitude": 28.8556042,
+      "phone": "0993 922 379",
+      "email": null
+    },
+    {
+      "name": "MILA PHARMA",
+      "commune": "Kadutu",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5163039,
+      "longitude": 28.8540313,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie",
+      "commune": "Kadutu",
+      "avenue": "Avenue Industrielle",
+      "landmark": null,
+      "latitude": -2.5118016,
+      "longitude": 28.8540029,
+      "phone": "0893 457 851",
+      "email": null
+    },
+    {
+      "name": "Pharmacie - HPGRB",
+      "commune": "Kadutu",
+      "avenue": "Route de l'Aéroport",
+      "landmark": null,
+      "latitude": -2.4948006,
+      "longitude": 28.8500199,
+      "phone": "0853 721 111",
+      "email": null
+    },
+    {
+      "name": "Pharmacie ARAUPHAR",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4967869,
+      "longitude": 28.8550977,
+      "phone": "0970 122 061",
+      "email": null
+    },
+    {
+      "name": "Pharmacie ARC - ARC Pharmacy",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.5000728,
+      "longitude": 28.8797528,
+      "phone": "0859 532 552",
+      "email": null
+    },
+    {
+      "name": "Pharmacie Baluephar",
+      "commune": "Ibanda",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5092762,
+      "longitude": 28.8582315,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "PHARMACIE BIKULO",
+      "commune": "Ibanda",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5138818,
+      "longitude": 28.8592762,
+      "phone": "0977 448 436",
+      "email": null
+    },
+    {
+      "name": "Pharmacie BIOPHARM/Bukavu",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.5038933,
+      "longitude": 28.8668145,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "PHARMACIE CECIPHAR B2",
+      "commune": "Kadutu",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5154611,
+      "longitude": 28.8523819,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "PHARMACIE COMMUNALE",
+      "commune": "Ibanda",
+      "avenue": "Boulevard Reine Elisabeth",
+      "landmark": null,
+      "latitude": -2.4906428,
+      "longitude": 28.8566583,
+      "phone": "0974 353 635",
+      "email": null
+    },
+    {
+      "name": "Pharmacie De l'Espoir Bukavu",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4991095,
+      "longitude": 28.8544434,
+      "phone": "0994 339 006",
+      "email": null
+    },
+    {
+      "name": "Pharmacie Générale Bios",
+      "commune": "Kadutu",
+      "avenue": "RN2",
+      "landmark": "Université Officielle de Bukavu",
+      "latitude": -2.5000865,
+      "longitude": 28.8447512,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie KAZMUNGU/Bukavu",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.5047458,
+      "longitude": 28.8647338,
+      "phone": "0997 717 945",
+      "email": null
+    },
+    {
+      "name": "Pharmacie La Grâce Divine",
+      "commune": "Kadutu",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5138677,
+      "longitude": 28.8451752,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie La source",
+      "commune": "Ibanda",
+      "avenue": null,
+      "landmark": "Marie reine",
+      "latitude": -2.5056859,
+      "longitude": 28.8561626,
+      "phone": "0975 996 245",
+      "email": null
+    },
+    {
+      "name": "Pharmacie Lobiko",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.5059992,
+      "longitude": 28.8614883,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie Maria",
+      "commune": "Kadutu",
+      "avenue": "Route de l'Aéroport",
+      "landmark": null,
+      "latitude": -2.4940372,
+      "longitude": 28.8499297,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie Moderne 2",
+      "commune": "Kadutu",
+      "avenue": "Rte de Katana",
+      "landmark": null,
+      "latitude": -2.4934872,
+      "longitude": 28.8495055,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie Mont Carmel 1",
+      "commune": "Ibanda",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5031597,
+      "longitude": 28.880975,
+      "phone": "0972 217 377",
+      "email": null
+    },
+    {
+      "name": "PHARMACIE MONT CARMEL 2",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.5012119,
+      "longitude": 28.8758078,
+      "phone": "0972 217 377",
+      "email": null
+    },
+    {
+      "name": "Pharmacie munongo",
+      "commune": "Ibanda",
+      "avenue": null,
+      "landmark": null,
+      "latitude": -2.5247819,
+      "longitude": 28.8553618,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie Patriphar",
+      "commune": "Ibanda",
+      "avenue": "Avenue de la Poste",
+      "landmark": null,
+      "latitude": -2.4964729,
+      "longitude": 28.8543899,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie Proxy Pharma",
+      "commune": "Ibanda",
+      "avenue": "Ave Guy Dupret",
+      "landmark": null,
+      "latitude": -2.4982785,
+      "longitude": 28.8533971,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "Pharmacie Safi",
+      "commune": "Kadutu",
+      "avenue": "Avenue de La Mission",
+      "landmark": null,
+      "latitude": -2.5123095,
+      "longitude": 28.8479715,
+      "phone": "0803 399 605",
+      "email": null
+    },
+    {
+      "name": "pharmacie Saint Sebastien",
+      "commune": "Kadutu",
+      "avenue": "Av. De La Funu",
+      "landmark": "Pas à Pas",
+      "latitude": -2.5118297,
+      "longitude": 28.8530879,
+      "phone": "0977 169 930",
+      "email": null
+    },
+    {
+      "name": "Ruzizi health care",
+      "commune": "Ibanda",
+      "avenue": "Ave De La Residence",
+      "landmark": null,
+      "latitude": -2.5029187,
+      "longitude": 28.8660236,
+      "phone": "0974 353 635",
+      "email": null
+    },
+    {
+      "name": "Saarah pharmacy",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4944871,
+      "longitude": 28.8551198,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "SHIKINA",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4937183,
+      "longitude": 28.8555891,
+      "phone": "0974 792 046",
+      "email": null
+    },
+    {
+      "name": "Société Shalina Pharmacy",
+      "commune": "Ibanda",
+      "avenue": "Avenue Patrice Emery Lumumba",
+      "landmark": null,
+      "latitude": -2.4933462,
+      "longitude": 28.8557088,
+      "phone": null,
+      "email": null
+    },
+    {
+      "name": "UPENDO PHARMACY",
+      "commune": "Ibanda",
+      "avenue": "Ave De Golfe",
+      "landmark": null,
+      "latitude": -2.5086561,
+      "longitude": 28.8707047,
+      "phone": "+250 783 087 058",
+      "email": null
+    }
+  ]
+}

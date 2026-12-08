@@ -4,6 +4,41 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Import des pharmacies de la prospection Google Maps
+
+- **Quoi** : les fiches de démonstration sont remplacées par les pharmacies du fichier `maps-prospect-all-20261208-1357.csv` (export de prospection Google Maps, recherche « pharmacie » à Bukavu, 46 lignes).
+- **Filtre** : une ligne est gardée si sa catégorie est « Pharmacie » ou si son nom contient « pharm »/« phar ». **43 gardées, 3 écartées** :
+  - « Canal+/ Marché nyawera » (boutique de magazines) ;
+  - « ORDRE DES PHRAMACIENS » (conseiller santé, ce n'est pas une officine) ;
+  - « Saint Ignas » (sans catégorie, nom sans rapport) : à ajouter à la main si c'est bien une pharmacie.
+- **Commune** : absente du CSV, elle a été déduite des coordonnées avec OpenStreetMap Nominatim (champ `city_district`), une requête par seconde, en n'envoyant que les coordonnées. Résultat : **27 à Ibanda, 16 à Kadutu, aucune à Bagira**. OpenStreetMap ne donne pas les quartiers : ils restent vides.
+- **Nettoyage** : téléphones sans le format Excel (`="0997…"`), codes Plus Google (`GV44+H5H`) retirés des adresses, avenue extraite de l'adresse (sinon la route trouvée par OpenStreetMap), le reste de l'adresse mis en repère, emoji retiré d'un nom, deux repères inutiles supprimés (« N3 », doublon de l'avenue). Les notes et avis Google ne sont **pas** repris.
+- **Script de préparation** : lancé une seule fois. Le résultat est versionné dans `utapata/database/data/pharmacies-bukavu.json`, avec sa source et sa date. Le seeder n'a donc pas besoin d'internet.
+- **Seeder** `BukavuPharmacySeeder`, appelé par `DatabaseSeeder` :
+  - crée uniquement les fiches absentes (même nom dans la même commune) et **ne modifie jamais une fiche existante** ;
+  - toutes les fiches sont « Non vérifiées » ;
+  - chaque création est notée dans `contributions` avec l'action `imported`.
+- **Base locale** : 8 fiches « (démo) » supprimées définitivement, `DemoBusinessSeeder` supprimé. 42 pharmacies créées ; « Société Shalina Pharmacy », saisie à la main avant l'import (repère « Avant BOA »), a été conservée telle quelle. **Total : 43.**
+```powershell
+php artisan db:seed --class=BukavuPharmacySeeder
+```
+- **Amélioration de l'accueil** : l'avenue s'affiche dans la liste et la recherche porte aussi sur l'avenue (le champ l'annonçait mais ne le faisait pas).
+- **Tests** : `BukavuPharmacySeederTest` (43 fiches non vérifiées avec commune et position, pas de doublon si relancé, fiche existante jamais modifiée). **43 tests, tous verts.**
+- Le CSV brut n'est pas versionné (`.gitignore`) : il contient des données de prospection (e-mails, téléphones).
+
+### À vérifier sur le terrain
+- **Positions approximatives** : « Camp TV patricee crg house », « Erick pharma » et « Pharmacie Safi » ont exactement les mêmes coordonnées (-2.5123095, 28.8479715). Google a sans doute mis un point par défaut.
+- **Fiches douteuses** :
+  - « Pharmacie » : nom générique, classée « Médecin » par Google, mêmes coordonnées que « ELIPHAR HEALTH CARE » ;
+  - « Camp TV patricee crg house » : nom sans rapport ;
+  - « Pharmacie La Grâce Divine » : classée « Édifice à appartements » ;
+  - « PHARMACIE COMMUNALE » : grossiste ;
+  - « DCMP » : dépôts pharmaceutiques.
+- « UPENDO PHARMACY » a un numéro rwandais (+250).
+- Aucune pharmacie à **Bagira** : la recherche Google n'a pas couvert cette commune.
+
+---
+
 ## 2026-12-08 — Interface publique (branche `feature/interface-publique`)
 
 ### Ce qui a été construit

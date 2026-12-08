@@ -40,9 +40,9 @@ Laragon fournit tout cela. Démarrer Laragon (bouton **Start All**) avant de con
    ```powershell
    php artisan migrate:fresh --seed
    ```
-   Facultatif, pour avoir des pharmacies à afficher en local (8 fiches **fictives** marquées « (démo) ») :
+   Cette commande crée aussi les **43 pharmacies de Bukavu** issues de la prospection Google Maps (toutes « Non vérifiées »). Pour les ajouter à une base existante sans rien effacer :
    ```powershell
-   php artisan db:seed --class=DemoBusinessSeeder
+   php artisan db:seed --class=BukavuPharmacySeeder
    ```
 
 6. **Lancer l'application**

@@ -10,7 +10,7 @@ business-seo/
     ├── app/Enums/          statuts, motifs, rôles, moyens de paiement
     ├── app/Models/         modèles et règles métier
     ├── app/Filament/       panneau d'administration (/admin)
-    ├── database/           migrations, factories, seeders
+    ├── database/           migrations, factories, seeders, data/ (pharmacies importées)
     └── tests/Feature/      tests automatiques
 ```
 

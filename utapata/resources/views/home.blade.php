@@ -56,7 +56,7 @@
                                 <div class="min-w-0">
                                     <a x-bind:href="item.url" class="text-base font-bold text-ink hover:text-lake-700" x-text="item.name"></a>
                                     <p class="mt-0.5 text-sm text-muted">
-                                        <span x-text="item.commune"></span><span x-show="item.quartier"> · <span x-text="item.quartier"></span></span>
+                                        <span x-text="item.commune"></span><span x-show="item.quartier"> · <span x-text="item.quartier"></span></span><span x-show="item.avenue"> · <span x-text="item.avenue"></span></span>
                                     </p>
                                     <p x-show="item.landmark" class="mt-0.5 text-sm text-ink/80" x-text="item.landmark"></p>
                                 </div>
