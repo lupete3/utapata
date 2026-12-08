@@ -10,3 +10,6 @@ Desktop.ini
 
 # Exports bruts de prospection (e-mails, téléphones) : seules les données nettoyées sont versionnées
 maps-prospect-*.csv
+
+# Archives de déploiement générées par utapata/deploy/build-release.php
+/releases/

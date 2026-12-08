@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureDeviceId;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -33,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->isProduction()) {
+            URL::forceScheme('https');
+        }
+
         RateLimiter::for('contributions', fn (Request $request): array => [
             Limit::perHour(self::CONTRIBUTIONS_PER_HOUR)->by('device:'.EnsureDeviceId::hashFor($request)),
             Limit::perHour(self::CONTRIBUTIONS_PER_HOUR * 3)->by('ip:'.$request->ip()),
