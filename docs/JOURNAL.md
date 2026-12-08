@@ -4,6 +4,15 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Fusion du déploiement dans `main`
+
+- Premier passage sur GitHub Actions en échec : `phpunit.xml` attend `tests/Unit`, dossier vide donc absent de Git. Corrigé avec `tests/Unit/.gitkeep` ; ensuite les tests passent sur GitHub.
+- `feature/deploiement` fusionnée dans `main` (`git merge --no-ff`, commit `4be2916`) et poussée ; branche supprimée en local et sur GitHub.
+- Le push sur `main` a fabriqué la branche `deploy` (commit `1304898`, « Déploiement de 4be2916 »). Contrôlé : 15 011 fichiers, dont `public/build/manifest.json`, les fichiers de Filament, `vendor/autoload.php`, le `.htaccess` racine et `.env.production.example` ; **aucun** `.env`, CSV, test, `node_modules` ni paquet de développement (PHPUnit, Boost).
+- Reste à faire dans hPanel (à la main, connecteur Hostinger non autorisé) : site utapata.com, SSL, PHP 8.3, base MySQL, SSH, Git sur la branche `deploy` + webhook, puis `.env` et commandes du premier déploiement (voir [DEPLOIEMENT.md](DEPLOIEMENT.md)).
+
+---
+
 ## 2026-12-08 — Préparation du déploiement (branche `feature/deploiement`)
 
 - **Cible** : utapata.com, ajouté à l'hébergement Hostinger de phtecho.com (valable jusqu'en 2029).
