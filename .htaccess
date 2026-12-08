@@ -1,0 +1,25 @@
+# Utapata — .htaccess placé à la racine du site sur l'hébergement (public_html).
+# L'appli Laravel entière est dans ce dossier ; seul public/ doit être visible.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Laisser passer les vérifications des certificats SSL
+    RewriteRule ^\.well-known/ - [L]
+
+    # Toujours en HTTPS, sans « www »
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+    # Tout envoyer vers public/ (app, .env, vendor… restent inaccessibles)
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Ceinture et bretelles : aucun fichier caché (.env, .git…) servi directement
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
