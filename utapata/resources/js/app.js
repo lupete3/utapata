@@ -243,5 +243,90 @@ Alpine.data('addBusinessForm', (options) => ({
     },
 }));
 
+/**
+ * Proposition d'installation (Android / Chrome) : l'événement peut arriver avant Alpine, on le garde ici.
+ */
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    window.dispatchEvent(new CustomEvent('utapata:installable'));
+});
+
+const INSTALL_DISMISSED_KEY = 'utapata-install-dismissed-at';
+const INSTALL_DISMISS_DAYS = 30;
+
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+function installRecentlyDismissed() {
+    const dismissedAt = Number(localStorage.getItem(INSTALL_DISMISSED_KEY) ?? 0);
+
+    return Date.now() - dismissedAt < INSTALL_DISMISS_DAYS * 24 * 60 * 60 * 1000;
+}
+
+/**
+ * Bandeaux communs à toutes les pages : hors ligne, installation, tutoriel iPhone.
+ */
+Alpine.data('appShell', (generatedAt) => ({
+    online: navigator.onLine,
+    canInstall: false,
+    showIosHint: false,
+    savedAtLabel: '',
+
+    init() {
+        window.addEventListener('online', () => (this.online = true));
+        window.addEventListener('offline', () => (this.online = false));
+
+        const savedAt = new Date(generatedAt);
+        if (!Number.isNaN(savedAt.getTime())) {
+            this.savedAtLabel = new Intl.DateTimeFormat(window.utapata?.locale ?? 'fr', { dateStyle: 'medium', timeStyle: 'short' }).format(savedAt);
+        }
+
+        if (isStandalone() || installRecentlyDismissed()) {
+            return;
+        }
+
+        this.canInstall = deferredInstallPrompt !== null;
+        window.addEventListener('utapata:installable', () => (this.canInstall = true));
+        window.addEventListener('appinstalled', () => (this.canInstall = false));
+        this.showIosHint = isIos();
+    },
+
+    async install() {
+        if (!deferredInstallPrompt) {
+            return;
+        }
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        this.canInstall = false;
+    },
+
+    dismiss() {
+        localStorage.setItem(INSTALL_DISMISSED_KEY, String(Date.now()));
+        this.canInstall = false;
+        this.showIosHint = false;
+    },
+}));
+
+/**
+ * Service worker : met la page et ses fichiers de côté pour la consultation hors ligne.
+ */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+        try {
+            await navigator.serviceWorker.register('/sw.js');
+            const registration = await navigator.serviceWorker.ready;
+            const assetUrls = performance.getEntriesByType('resource')
+                .map((entry) => entry.name)
+                .filter((url) => url.startsWith(`${location.origin}/build/`));
+            registration.active?.postMessage({ type: 'cache-current-page', pageUrl: location.href, assetUrls });
+        } catch {
+            // Navigateur sans service worker ou page non sécurisée (HTTP) : l'appli marche quand même en ligne.
+        }
+    });
+}
+
 window.Alpine = Alpine;
 Alpine.start();

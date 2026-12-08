@@ -76,21 +76,33 @@ quartiers ──┘        │
 |---|---|---|
 | `GET /` | — | redirige vers `/fr`, `/sw` ou `/en` selon le navigateur |
 | `GET /{locale}` | `home` | `HomeController` |
+| `GET /{locale}/manifest.webmanifest` | `manifest` | `ManifestController` (manifeste PWA dans la langue de la page) |
 | `GET /{locale}/ajouter` | `businesses.create` | `BusinessController@create` |
 | `POST /{locale}/ajouter` | `businesses.store` | `BusinessController@store` (limite `contributions`) |
 | `POST /{locale}/fiche/{business}/signaler` | `businesses.report` | `ReportController@store` (limite `reports`) |
 | `GET /{locale}/{category}/{commune}/{business}` | `businesses.show` | `BusinessController@show` |
 
-Middlewares du groupe : `SetLocale` puis `EnsureDeviceId`. Grâce à `URL::defaults`, `route('home')` n'a pas besoin du paramètre `locale`.
+Middlewares du groupe : `SetLocale`, `EnsureDeviceId`, puis `PreventCachingPersonalPages` (ajoute `Cache-Control: no-store` quand la page affiche un message flash, des erreurs ou des doublons, pour que le service worker ne la garde pas). Grâce à `URL::defaults`, `route('home')` n'a pas besoin du paramètre `locale`.
 
 ### JavaScript (`resources/js`)
 | Fichier | Rôle | Chargé |
 |---|---|---|
-| `app.js` | Composants Alpine `directory` (accueil), `businessPage` (fiche), `addBusinessForm` (ajout) | sur toutes les pages |
+| `app.js` | Composants Alpine `directory` (accueil), `businessPage` (fiche), `addBusinessForm` (ajout), `appShell` (bandeaux hors ligne et installation), enregistrement du service worker | sur toutes les pages |
 | `geo.js` | Distance Haversine, format des distances, recherche sans accents, géolocalisation | avec `app.js` |
 | `map.js` | Cartes Leaflet : accueil, mini-carte, sélection d'un point | à la demande (import dynamique) |
 
 Les textes utilisés par le JavaScript sont passés par `window.utapata.strings` dans le layout.
+
+## PWA (mode hors ligne et installation)
+
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Manifeste | `ManifestController` | Nom, icônes 192/512 (dont une « maskable »), couleurs, raccourci « Ajouter une pharmacie ». Un manifeste par langue (`/fr/manifest.webmanifest`…) pour que l'appli installée s'ouvre dans la bonne langue. |
+| Service worker | `public/sw.js` | Pages : **réseau d'abord**, avec repli sur la copie enregistrée après 4 s ou sans réseau, puis sur `offline.html`. Fichiers `/build`, `/images`, icônes : **cache d'abord**. Ignore `/admin`, `/livewire`, `/filament`. N'enregistre jamais une réponse `no-store`. Garde au plus 60 pages. |
+| Page hors ligne | `public/offline.html` | Page autonome en trois langues, affichée pour une page jamais visitée. |
+| Bandeaux | layout + `appShell` | « Hors ligne : dernière version enregistrée », proposition d'installation (Android), aide pour iPhone (Partager → Sur l'écran d'accueil). Un refus masque la proposition pendant 30 jours. |
+
+Pour changer de stratégie ou de fichiers pré-enregistrés, augmenter `CACHE_VERSION` dans `sw.js` : les anciens caches sont supprimés à l'activation.
 
 ## Langues
 - Interface : la langue vient de l'URL (`/fr`, `/sw`, `/en`). Les textes sont écrits en français dans le code (`__('Itinéraire')`) et traduits dans `lang/sw.json` et `lang/en.json`. `TranslationsTest` échoue si un texte n'est pas traduit.
