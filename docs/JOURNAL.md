@@ -4,6 +4,23 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-08 — Préparation du déploiement (branche `feature/deploiement`)
+
+- **Cible** : utapata.com, ajouté à l'hébergement Hostinger de phtecho.com (valable jusqu'en 2029).
+- **Méthode retenue** (demande : « déployer via GitHub ») : GitHub Actions lance les tests, puis, sur `main`, fabrique la version de production dans la branche `deploy` ; hPanel récupère cette branche dans `public_html`. Détails : [DEPLOIEMENT.md](DEPLOIEMENT.md), décision D30.
+- **Fichiers ajoutés** :
+  - `.github/workflows/deploy.yml` (tests avec MySQL 8.4, puis branche `deploy`) ;
+  - `utapata/deploy/build-release.php` : version de production à partir des fichiers commités, en `.zip` ou dans un dossier (`--dir=`) ;
+  - `utapata/deploy/root.htaccess` : tout vers `public/`, HTTPS, sans « www », fichiers cachés refusés ;
+  - `utapata/.env.production.example` : modèle du `.env` du serveur (`APP_DEBUG=false`, cookies sécurisés…).
+- **Code** :
+  - HTTPS forcé dans les liens en production (`AppServiceProvider`) ;
+  - `AdminUserSeeder` lit `config/utapata.php` au lieu de `env()`, pour fonctionner même avec la configuration en cache ; nouveau test `AdminUserSeederTest` (49 tests).
+- **Essai local du zip** abandonné : l'installation de `vendor/` est très lente sous Windows ; c'est GitHub (Linux) qui fabrique la version.
+- **Connecteur Hostinger** de Claude : pas encore autorisé ; la mise en place dans hPanel (site, base, SSH, Git, webhook) se fait à la main en suivant DEPLOIEMENT.md.
+
+---
+
 ## 2026-12-08 — Premier envoi sur GitHub
 
 - Dépôt distant **privé** : `https://github.com/lupete3/utapata.git` (`origin`).

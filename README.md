@@ -10,6 +10,7 @@ PWA pour trouver les pharmacies de Bukavu (puis d'autres commerces), avec la dis
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Registre des décisions et de leurs raisons |
 | [docs/JOURNAL.md](docs/JOURNAL.md) | Journal de bord : chaque étape réalisée |
 | [docs/GIT.md](docs/GIT.md) | Branches, commits, Pull Requests |
+| [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md) | Mise en ligne sur utapata.com (Hostinger) |
 | [docs/brand/CHARTE.md](docs/brand/CHARTE.md) | Logo, couleurs, fichiers, règles d'usage |
 
 Le code de l'application est dans [`utapata/`](utapata/).

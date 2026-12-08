@@ -18,8 +18,26 @@ $appDir = dirname(__DIR__);
 $repoDir = dirname($appDir);
 $releasesDir = $repoDir.DIRECTORY_SEPARATOR.'releases';
 $stamp = date('Ymd-His');
-$stagingDir = sys_get_temp_dir().DIRECTORY_SEPARATOR.'utapata-release-'.$stamp;
 $archivePath = $releasesDir.DIRECTORY_SEPARATOR.'utapata-'.$stamp.'.zip';
+
+/**
+ * Avec --dir=CHEMIN, la version de production est laissée dans ce dossier (vide ou inexistant)
+ * au lieu d'être zippée : c'est ce qu'utilise GitHub Actions pour remplir la branche « deploy ».
+ */
+$outputDir = null;
+
+foreach (array_slice($argv, 1) as $argument) {
+    if (str_starts_with($argument, '--dir=')) {
+        $outputDir = substr($argument, strlen('--dir='));
+    }
+}
+
+if ($outputDir !== null && is_dir($outputDir) && count(scandir($outputDir)) > 2) {
+    fwrite(STDERR, "Le dossier {$outputDir} doit être vide.\n");
+    exit(1);
+}
+
+$stagingDir = $outputDir ?? sys_get_temp_dir().DIRECTORY_SEPARATOR.'utapata-release-'.$stamp;
 
 /** Fichiers générés, absents de Git, mais nécessaires en production. */
 $generatedPaths = ['public/build', 'public/js/filament', 'public/css/filament', 'public/fonts/filament'];
@@ -106,7 +124,7 @@ if ($uncommitted !== '') {
 run('npm run build', $appDir);
 
 echo "→ export des fichiers commités\n";
-mkdir($stagingDir, 0775, true);
+is_dir($stagingDir) || mkdir($stagingDir, 0775, true);
 $exportZip = $stagingDir.'.export.zip';
 run('git archive --format=zip -o '.escapeshellarg($exportZip).' HEAD:utapata', $repoDir);
 
@@ -134,6 +152,11 @@ foreach ($removedPaths as $path) {
 }
 
 copy(__DIR__.DIRECTORY_SEPARATOR.'root.htaccess', $stagingDir.DIRECTORY_SEPARATOR.'.htaccess');
+
+if ($outputDir !== null) {
+    echo "Version de production prête dans : {$outputDir}\n";
+    exit(0);
+}
 
 echo "→ création de l'archive\n";
 is_dir($releasesDir) || mkdir($releasesDir, 0775, true);
