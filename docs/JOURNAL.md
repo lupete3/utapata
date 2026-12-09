@@ -4,6 +4,14 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-09 — Mise en ligne de la liste affichée au défilement
+
+- Coupure réseau vers GitHub pendant la fusion : le `git pull` a échoué, donc la fusion n'a pas eu lieu, mais la commande suivante a quand même supprimé la branche locale. Rien de perdu : branche recréée depuis son commit (`3e9e65d`), fusion refaite ensuite (`cf12344`). Leçon : ne pas enchaîner la suppression d'une branche après « ; » ; seulement après la réussite de la fusion et du push.
+- 51 tests au vert sur `main`, push, branche `deploy` reconstruite (`6f7bede`) puis site mis à jour par hPanel.
+- Vérifié sur https://utapata.com : la page contient la liste progressive (`x-ref="listEnd"`, script `app-DRIOo0M0.js`), 53 fiches ; `/fr/ajouter` et `/admin/login` 200, `/.env` 403.
+
+---
+
 ## 2026-12-09 — Liste affichée au défilement (branche `feature/liste-progressive`)
 
 - **Question de l'équipe** : toutes les pharmacies sont-elles chargées d'un coup, et est-ce que ça plantera avec beaucoup de données ?
