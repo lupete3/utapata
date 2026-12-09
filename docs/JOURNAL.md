@@ -4,6 +4,14 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-09 — Mise en ligne de l'anti double clic et du correctif `.htaccess`
+
+- `fix/htaccess-slash` et `feature/anti-double-clic` fusionnées dans `main` (commits `33e3aa6` et `8884821`), 50 tests au vert ; branches supprimées en local et sur GitHub.
+- GitHub Actions a mis à jour la branche `deploy` (`0e43532`), puis hPanel le site.
+- Vérifié sur https://utapata.com : `/fr` (53 fiches, dont celles déjà collectées sur le terrain), `/fr/ajouter` et `/admin/login` répondent 200 ; le script contient l'anti double clic (`data-busy`) ; `/fr/` redirige vers `/fr` (plus de « /public/ ») ; `/.env` 403 et `/docs/…` 404.
+
+---
+
 ## 2026-12-09 — Anti double clic (branche `feature/anti-double-clic`)
 
 - **Constat de l'équipe** pendant la collecte : sur un téléphone lent, on recliquait sur « Détails », « Ajouter une pharmacie » ou « Publier la fiche » en croyant que le premier clic n'avait pas marché, ce qui envoyait plusieurs requêtes (et pouvait déclencher la limite « trop de requêtes »).
