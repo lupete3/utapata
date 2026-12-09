@@ -10,6 +10,24 @@ const BUKAVU_CENTER = [-2.5083, 28.8608];
 const strings = () => window.utapata?.strings ?? {};
 
 /**
+ * Nombre de cartes ajoutées à la liste à chaque fois qu'on approche du bas.
+ * Toutes les fiches restent sur le téléphone (recherche, distance, hors ligne) : seul l'affichage
+ * est progressif, pour ne pas créer des centaines de cartes d'un coup sur les petits téléphones.
+ */
+const LIST_PAGE_SIZE = 20;
+
+/**
+ * Distance (en pixels) avant le bas de la liste à laquelle on ajoute la tranche suivante.
+ */
+const LIST_PRELOAD_MARGIN_PX = 600;
+
+/**
+ * Observateurs du bas de liste, gardés hors des données Alpine (un objet du navigateur
+ * enveloppé dans la réactivité d'Alpine ne fonctionne plus).
+ */
+const listEndObservers = new WeakMap();
+
+/**
  * Charge Leaflet seulement quand une carte est affichée (économise les données sur la liste).
  */
 const loadMap = () => import('./map');
@@ -26,6 +44,8 @@ function locationErrorMessage(error) {
  */
 Alpine.data('directory', () => ({
     items: [],
+    results: [],
+    visibleCount: LIST_PAGE_SIZE,
     query: '',
     commune: '',
     view: 'list',
@@ -54,10 +74,70 @@ Alpine.data('directory', () => ({
             }
         }).catch(() => {});
 
+        // Liste filtrée et triée, recalculée seulement quand la recherche, la commune ou les distances changent.
+        Alpine.effect(() => {
+            this.results = this.filterAndSort();
+        });
+
         this.$watch('results', () => this.map?.showItems(this.results));
+        this.$watch('query', () => this.resetVisibleCount());
+        this.$watch('commune', () => this.resetVisibleCount());
+
+        // Les x-ref ne sont disponibles qu'une fois le composant affiché.
+        this.$nextTick(() => this.observeListEnd());
     },
 
-    get results() {
+    get visibleResults() {
+        return this.results.slice(0, this.visibleCount);
+    },
+
+    get remainingCount() {
+        return Math.max(0, this.results.length - this.visibleCount);
+    },
+
+    resetVisibleCount() {
+        this.visibleCount = LIST_PAGE_SIZE;
+    },
+
+    showMore() {
+        if (this.remainingCount === 0) {
+            return;
+        }
+
+        this.visibleCount += LIST_PAGE_SIZE;
+
+        // L'observateur ne prévient que quand le bas de liste entre ou sort de l'écran : ce passage
+        // peut être manqué quand on ajoute des cartes tout en bas. Le réobserver force une nouvelle
+        // vérification ; s'il est encore proche (grand écran, défilement rapide), la tranche suivante suit.
+        this.$nextTick(() => {
+            const end = this.$refs.listEnd;
+            const observer = end ? listEndObservers.get(end) : null;
+
+            if (observer) {
+                observer.unobserve(end);
+                observer.observe(end);
+            }
+        });
+    },
+
+    observeListEnd() {
+        const end = this.$refs.listEnd;
+
+        if (!('IntersectionObserver' in window) || !end) {
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                this.showMore();
+            }
+        }, { rootMargin: `0px 0px ${LIST_PRELOAD_MARGIN_PX}px 0px` });
+
+        observer.observe(end);
+        listEndObservers.set(end, observer);
+    },
+
+    filterAndSort() {
         const query = normalize(this.query);
 
         return this.items
