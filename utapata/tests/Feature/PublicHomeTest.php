@@ -28,6 +28,14 @@ class PublicHomeTest extends TestCase
         $this->get('/', ['Accept-Language' => 'de-DE'])->assertRedirect('/fr');
     }
 
+    public function test_navigation_links_are_protected_against_double_clicks(): void
+    {
+        $response = $this->get('/fr')->assertOk();
+
+        $response->assertSee('x-bind:href="item.url" class="btn-ghost" data-busy', false);
+        $response->assertSee('href="'.route('businesses.create', ['locale' => 'fr']).'" data-busy', false);
+    }
+
     public function test_unknown_language_returns_not_found(): void
     {
         $this->get('/de')->assertNotFound();

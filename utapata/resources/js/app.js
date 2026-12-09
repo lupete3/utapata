@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import { preventDoubleClicks } from './busy';
 import { distanceInMeters, formatDistance, getPosition, normalize } from './geo';
 
 /**
@@ -327,6 +328,8 @@ if ('serviceWorker' in navigator) {
         }
     });
 }
+
+preventDoubleClicks();
 
 window.Alpine = Alpine;
 Alpine.start();
