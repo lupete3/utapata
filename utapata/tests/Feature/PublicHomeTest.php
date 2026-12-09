@@ -36,6 +36,15 @@ class PublicHomeTest extends TestCase
         $response->assertSee('href="'.route('businesses.create', ['locale' => 'fr']).'" data-busy', false);
     }
 
+    public function test_the_list_is_rendered_progressively(): void
+    {
+        $response = $this->get('/fr')->assertOk();
+
+        $response->assertSee('x-for="item in visibleResults"', false);
+        $response->assertSee('x-ref="listEnd"', false);
+        $response->assertSee('Afficher plus');
+    }
+
     public function test_unknown_language_returns_not_found(): void
     {
         $this->get('/de')->assertNotFound();

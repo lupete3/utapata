@@ -4,6 +4,18 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-09 — Liste affichée au défilement (branche `feature/liste-progressive`)
+
+- **Question de l'équipe** : toutes les pharmacies sont-elles chargées d'un coup, et est-ce que ça plantera avec beaucoup de données ?
+- **Mesure sur utapata.com** (53 fiches) : page de 48 Ko (10 Ko transférés) ; ~420 octets par fiche, ~55 octets compressés. Estimation : 200 fiches ≈ 12 Ko, 1 000 ≈ 60 Ko, 5 000 ≈ 300 Ko transférés. Les **données** restent légères ; c'est l'**affichage** de toutes les cartes d'un coup qui ralentirait les petits téléphones.
+- **Changement** : la liste n'affiche plus que **20 cartes**, puis 20 de plus à l'approche du bas (`IntersectionObserver`, 600 px d'avance), avec un bouton « Afficher plus (N) » en secours. La recherche, le filtre par commune, le tri par distance, la carte et le hors ligne portent toujours sur **toutes** les fiches. Une nouvelle recherche ou commune repart à 20 cartes.
+- **Au passage** : la liste filtrée et triée est calculée une seule fois par changement (et non à chaque lecture).
+- **Piège rencontré** : l'observateur ne prévient qu'au moment où le bas de liste entre ou sort de l'écran ; en ajoutant des cartes tout en bas, ce passage pouvait être manqué et la liste restait bloquée. Corrigé en réobservant le bas de liste après chaque tranche.
+- **Vérifié dans le navigateur** (écran de téléphone, 1 000 fiches fictives ajoutées en mémoire, rien en base) : 20 cartes au départ ; +20 à chaque descente ; 160 après un long défilement ; recherche sur les 1 043 fiches ; la fiche la plus proche passe en tête quand la position arrive.
+- **Tests** : `PublicHomeTest` (51 tests). Texte « Afficher plus » traduit (en : Show more, sw : Onyesha zaidi, à faire relire). Décision D31.
+
+---
+
 ## 2026-12-09 — Mise en ligne de l'anti double clic et du correctif `.htaccess`
 
 - `fix/htaccess-slash` et `feature/anti-double-clic` fusionnées dans `main` (commits `33e3aa6` et `8884821`), 50 tests au vert ; branches supprimées en local et sur GitHub.

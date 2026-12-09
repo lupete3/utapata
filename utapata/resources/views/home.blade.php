@@ -50,7 +50,7 @@
                 </p>
 
                 <ul class="flex flex-col gap-3">
-                    <template x-for="item in results" x-bind:key="item.id">
+                    <template x-for="item in visibleResults" x-bind:key="item.id">
                         <li class="rounded-2xl border border-line bg-white p-4 shadow-xs">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
@@ -75,6 +75,13 @@
                         </li>
                     </template>
                 </ul>
+
+                {{-- Bas de la liste : la tranche suivante s'affiche automatiquement en approchant (bouton en secours). --}}
+                <div x-ref="listEnd" class="mt-3 text-center" x-cloak x-show="remainingCount > 0">
+                    <button type="button" class="btn-ghost" x-on:click="showMore()">
+                        <span>{{ __('Afficher plus') }} (<span x-text="remainingCount"></span>)</span>
+                    </button>
+                </div>
 
                 <div x-cloak x-show="results.length === 0" class="rounded-2xl border border-dashed border-line bg-white p-6 text-center">
                     <p class="font-semibold">{{ __('Aucune pharmacie trouvée.') }}</p>
