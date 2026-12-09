@@ -4,6 +4,18 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-09 — Anti double clic (branche `feature/anti-double-clic`)
+
+- **Constat de l'équipe** pendant la collecte : sur un téléphone lent, on recliquait sur « Détails », « Ajouter une pharmacie » ou « Publier la fiche » en croyant que le premier clic n'avait pas marché, ce qui envoyait plusieurs requêtes (et pouvait déclencher la limite « trop de requêtes »).
+- **Solution** (`resources/js/busy.js`, chargé sur toutes les pages) :
+  - tout formulaire envoyé (ajout d'une fiche, signalement) bloque ses boutons, avec une roue sur le bouton utilisé ; les boutons sont bloqués juste **après** l'envoi, pour que la valeur du bouton cliqué parte bien (« créer quand même » sur l'écran des doublons) ;
+  - les liens marqués `data-busy` (« Détails » dans la liste et sur la carte, « Ajouter une pharmacie ») ne réagissent qu'une fois et affichent une roue ;
+  - déblocage au retour arrière (page restaurée par le navigateur) ou après 20 s par sécurité ; Ctrl/Cmd/clic du milieu (nouvel onglet) non bloqués.
+- **Vérifié dans le navigateur** : 3 clics rapides → 1 seule requête, avec la valeur du bouton ; 2 clics sur « Publier la fiche » → 1 seul envoi, bouton grisé avec roue ; 2 clics sur « Détails » → le second est ignoré.
+- **Test** : `PublicHomeTest` vérifie que les liens portent `data-busy`.
+
+---
+
 ## 2026-12-08 — Fusion du déploiement dans `main`
 
 - Premier passage sur GitHub Actions en échec : `phpunit.xml` attend `tests/Unit`, dossier vide donc absent de Git. Corrigé avec `tests/Unit/.gitkeep` ; ensuite les tests passent sur GitHub.

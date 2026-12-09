@@ -43,7 +43,7 @@ export function createDirectoryMap(element, center, strings) {
 
             items.filter((item) => item.lat !== null).forEach((item) => {
                 const popup = `<strong>${escapeHtml(item.name)}</strong><br>${escapeHtml(item.landmark ?? item.commune)}<br>`
-                    + `<a href="${escapeHtml(item.url)}">${escapeHtml(strings.details)}</a>`
+                    + `<a href="${escapeHtml(item.url)}" data-busy>${escapeHtml(strings.details)}</a>`
                     + (item.directions ? ` · <a href="${escapeHtml(item.directions)}" target="_blank" rel="noopener">${escapeHtml(strings.directions)}</a>` : '');
                 L.marker([item.lat, item.lng], { icon: pinIcon(item.verified), title: item.name }).bindPopup(popup).addTo(markers);
                 points.push([item.lat, item.lng]);

@@ -70,7 +70,7 @@
                                 <a x-show="item.directions" x-bind:href="item.directions" target="_blank" rel="noopener" class="btn-primary">{{ __('Itinéraire') }}</a>
                                 <a x-show="item.tel" x-bind:href="item.tel" class="btn-ghost">{{ __('Appeler') }}</a>
                                 <a x-show="item.whatsapp" x-bind:href="item.whatsapp" target="_blank" rel="noopener" class="btn-ghost">WhatsApp</a>
-                                <a x-bind:href="item.url" class="btn-ghost">{{ __('Détails') }}</a>
+                                <a x-bind:href="item.url" class="btn-ghost" data-busy>{{ __('Détails') }}</a>
                             </div>
                         </li>
                     </template>
@@ -79,7 +79,7 @@
                 <div x-cloak x-show="results.length === 0" class="rounded-2xl border border-dashed border-line bg-white p-6 text-center">
                     <p class="font-semibold">{{ __('Aucune pharmacie trouvée.') }}</p>
                     <p class="mt-1 text-sm text-muted">{{ __('Vous en connaissez une ? Ajoutez-la en une minute.') }}</p>
-                    <a href="{{ route('businesses.create') }}" class="btn-primary mt-4">{{ __('Ajouter une pharmacie') }}</a>
+                    <a href="{{ route('businesses.create') }}" class="btn-primary mt-4" data-busy>{{ __('Ajouter une pharmacie') }}</a>
                 </div>
 
                 <noscript>
@@ -100,7 +100,7 @@
             </section>
         </div>
 
-        <a href="{{ route('businesses.create') }}"
+        <a href="{{ route('businesses.create') }}" data-busy
            class="btn-primary fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-[1000] px-5 py-3 shadow-lg">
             <span aria-hidden="true" class="text-lg leading-none">+</span> {{ __('Ajouter une pharmacie') }}
         </a>

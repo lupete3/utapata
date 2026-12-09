@@ -88,6 +88,7 @@ Middlewares du groupe : `SetLocale`, `EnsureDeviceId`, puis `PreventCachingPerso
 | Fichier | Rôle | Chargé |
 |---|---|---|
 | `app.js` | Composants Alpine `directory` (accueil), `businessPage` (fiche), `addBusinessForm` (ajout), `appShell` (bandeaux hors ligne et installation), enregistrement du service worker | sur toutes les pages |
+| `busy.js` | Anti double clic : un formulaire envoyé bloque ses boutons (roue sur le bouton utilisé) ; un lien `data-busy` ne réagit qu'une fois. Déblocage au retour arrière ou après 20 s | avec `app.js` |
 | `geo.js` | Distance Haversine, format des distances, recherche sans accents, géolocalisation | avec `app.js` |
 | `map.js` | Cartes Leaflet : accueil, mini-carte, sélection d'un point | à la demande (import dynamique) |
 
