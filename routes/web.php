@@ -4,6 +4,7 @@ use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\TrackEventController;
 use App\Http\Middleware\EnsureDeviceId;
 use App\Http\Middleware\PreventCachingPersonalPages;
 use App\Http\Middleware\SetLocale;
@@ -11,6 +12,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn (Request $request) => redirect()->route('home', ['locale' => SetLocale::preferredFrom($request)]));
+
+// Clics de contact envoyés en arrière-plan (navigator.sendBeacon), hors préfixe de langue.
+Route::post('/stats/clic', TrackEventController::class)
+    ->middleware([EnsureDeviceId::class, 'throttle:events'])
+    ->name('events.track');
 
 Route::prefix('{locale}')
     ->where(['locale' => implode('|', array_keys(SetLocale::SUPPORTED))])

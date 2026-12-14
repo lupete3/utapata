@@ -49,18 +49,18 @@
 
         <div class="mt-5 flex flex-wrap gap-2">
             @if ($business->directionsUrl())
-                <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener" class="btn-primary px-5 py-2.5">{{ __('Itinéraire') }}</a>
+                <a href="{{ $business->directionsUrl() }}" target="_blank" rel="noopener" class="btn-primary px-5 py-2.5" data-track="directions" data-business="{{ $business->id }}" data-source="page">{{ __('Itinéraire') }}</a>
             @endif
             @if ($business->telUrl())
-                <a href="{{ $business->telUrl() }}" class="btn-ghost px-5 py-2.5">{{ __('Appeler') }}</a>
+                <a href="{{ $business->telUrl() }}" class="btn-ghost px-5 py-2.5" data-track="call" data-business="{{ $business->id }}" data-source="page">{{ __('Appeler') }}</a>
             @endif
             @if ($business->whatsappUrl())
-                <a href="{{ $business->whatsappUrl() }}" target="_blank" rel="noopener" class="btn-ghost px-5 py-2.5">WhatsApp</a>
+                <a href="{{ $business->whatsappUrl() }}" target="_blank" rel="noopener" class="btn-ghost px-5 py-2.5" data-track="whatsapp" data-business="{{ $business->id }}" data-source="page">WhatsApp</a>
             @endif
             <button type="button" class="btn-ghost px-5 py-2.5" x-on:click="share()" x-text="shared ? @js(__('Lien copié')) : @js(__('Partager'))">{{ __('Partager') }}</button>
         </div>
         @if ($business->geoUri())
-            <p class="mt-2 text-sm"><a href="{{ $business->geoUri() }}" class="text-lake-700 underline">{{ __('Ouvrir dans une autre appli de cartes') }}</a></p>
+            <p class="mt-2 text-sm"><a href="{{ $business->geoUri() }}" class="text-lake-700 underline" data-track="directions" data-business="{{ $business->id }}" data-source="page">{{ __('Ouvrir dans une autre appli de cartes') }}</a></p>
         @endif
 
         @if ($business->latitude !== null)
