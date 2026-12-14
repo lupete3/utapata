@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\BusinessEventType;
 use App\Enums\BusinessStatus;
 use App\Enums\ReportReason;
 use App\Http\Middleware\EnsureDeviceId;
 use App\Http\Requests\StoreBusinessRequest;
 use App\Models\Business;
+use App\Models\BusinessEvent;
 use App\Models\Category;
 use App\Models\Commune;
 use Illuminate\Http\RedirectResponse;
@@ -19,7 +21,7 @@ use Illuminate\View\View;
  */
 class BusinessController extends Controller
 {
-    public function show(string $locale, Category $category, Commune $commune, Business $business): View|RedirectResponse
+    public function show(Request $request, string $locale, Category $category, Commune $commune, Business $business): View|RedirectResponse
     {
         abort_if($business->status === BusinessStatus::Hidden, 404);
 
@@ -27,6 +29,10 @@ class BusinessController extends Controller
 
         if ($business->category_id !== $category->id || $business->commune_id !== $commune->id) {
             return redirect()->to($business->publicUrl(), 301);
+        }
+
+        if (! BusinessEvent::isBot($request->userAgent())) {
+            BusinessEvent::record($business, BusinessEventType::View, EnsureDeviceId::hashFor($request), 'page');
         }
 
         return view('businesses.show', [

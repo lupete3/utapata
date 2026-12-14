@@ -279,6 +279,16 @@ class Business extends Model
     }
 
     /**
+     * Vues et clics de contact enregistrés pour les statistiques.
+     *
+     * @return HasMany<BusinessEvent, $this>
+     */
+    public function events(): HasMany
+    {
+        return $this->hasMany(BusinessEvent::class);
+    }
+
+    /**
      * @return HasMany<Report, $this>
      */
     public function reports(): HasMany
