@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import { preventDoubleClicks } from './busy';
+import { trackContactClicks } from './track';
 import { distanceInMeters, formatDistance, getPosition, normalize } from './geo';
 
 /**
@@ -410,6 +411,7 @@ if ('serviceWorker' in navigator) {
 }
 
 preventDoubleClicks();
+trackContactClicks();
 
 window.Alpine = Alpine;
 Alpine.start();

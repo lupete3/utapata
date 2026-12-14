@@ -67,9 +67,9 @@
                                 </div>
                             </div>
                             <div class="mt-3 flex flex-wrap gap-2">
-                                <a x-show="item.directions" x-bind:href="item.directions" target="_blank" rel="noopener" class="btn-primary">{{ __('Itinéraire') }}</a>
-                                <a x-show="item.tel" x-bind:href="item.tel" class="btn-ghost">{{ __('Appeler') }}</a>
-                                <a x-show="item.whatsapp" x-bind:href="item.whatsapp" target="_blank" rel="noopener" class="btn-ghost">WhatsApp</a>
+                                <a x-show="item.directions" x-bind:href="item.directions" target="_blank" rel="noopener" class="btn-primary" data-track="directions" x-bind:data-business="item.id" data-source="list">{{ __('Itinéraire') }}</a>
+                                <a x-show="item.tel" x-bind:href="item.tel" class="btn-ghost" data-track="call" x-bind:data-business="item.id" data-source="list">{{ __('Appeler') }}</a>
+                                <a x-show="item.whatsapp" x-bind:href="item.whatsapp" target="_blank" rel="noopener" class="btn-ghost" data-track="whatsapp" x-bind:data-business="item.id" data-source="list">WhatsApp</a>
                                 <a x-bind:href="item.url" class="btn-ghost" data-busy>{{ __('Détails') }}</a>
                             </div>
                         </li>

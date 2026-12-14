@@ -22,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
     public const REPORTS_PER_HOUR = 20;
 
     /**
+     * Clics de contact enregistrés par minute et par appareil (5 fois plus par adresse IP).
+     */
+    public const EVENTS_PER_MINUTE = 30;
+
+    /**
      * Register any application services.
      */
     public function register(): void
@@ -41,6 +46,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('contributions', fn (Request $request): array => [
             Limit::perHour(self::CONTRIBUTIONS_PER_HOUR)->by('device:'.EnsureDeviceId::hashFor($request)),
             Limit::perHour(self::CONTRIBUTIONS_PER_HOUR * 3)->by('ip:'.$request->ip()),
+        ]);
+
+        RateLimiter::for('events', fn (Request $request): array => [
+            Limit::perMinute(self::EVENTS_PER_MINUTE)->by('device:'.EnsureDeviceId::hashFor($request)),
+            Limit::perMinute(self::EVENTS_PER_MINUTE * 5)->by('ip:'.$request->ip()),
         ]);
 
         RateLimiter::for('reports', fn (Request $request): array => [

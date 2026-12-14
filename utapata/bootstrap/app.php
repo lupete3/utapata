@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Simple compteur de clics, sans effet sur les données : une page gardée hors ligne
+        // par le service worker aurait un jeton CSRF périmé et perdrait ses clics.
+        $middleware->preventRequestForgery(except: ['stats/clic']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

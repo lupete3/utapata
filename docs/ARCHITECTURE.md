@@ -30,6 +30,7 @@ categories ─┐
 communes ───┼──< businesses >── users (owner_id, created_by, verified_by)
 quartiers ──┘        │
                      ├──< contributions   (journal des ajouts et modifications)
+                     ├──< business_events (vues et clics de contact, pour les statistiques)
                      ├──< reports         (signalements)
                      ├──< edit_suggestions(modifications proposées)
                      ├──< claims          (revendications « C'est ma pharmacie »)
@@ -52,6 +53,9 @@ quartiers ──┘        │
 
 ### Tables de modération
 `reports`, `edit_suggestions`, `claims` et `payments` partagent les champs `status` (`pending`, `approved`, `rejected`), `reviewed_by` et `reviewed_at`.
+
+### `business_events` — statistiques
+Une ligne par vue de fiche (`view`) ou clic de contact (`call`, `whatsapp`, `directions`), avec la source du clic (`list`, `map`, `page`), l'empreinte anonyme de l'appareil et la date. Pas de `updated_at`. Le même appareil ne compte qu'une fois la même action sur la même fiche par tranche de 30 minutes ; les robots (Googlebot, aperçus WhatsApp…) ne sont pas comptés.
 
 ### Utilisateurs
 `users.role` : `admin`, `moderator`, `owner`, `contributor` (défaut). `users.locale` : langue préférée (`fr` par défaut).
@@ -80,7 +84,8 @@ quartiers ──┘        │
 | `GET /{locale}/ajouter` | `businesses.create` | `BusinessController@create` |
 | `POST /{locale}/ajouter` | `businesses.store` | `BusinessController@store` (limite `contributions`) |
 | `POST /{locale}/fiche/{business}/signaler` | `businesses.report` | `ReportController@store` (limite `reports`) |
-| `GET /{locale}/{category}/{commune}/{business}` | `businesses.show` | `BusinessController@show` |
+| `GET /{locale}/{category}/{commune}/{business}` | `businesses.show` | `BusinessController@show` (compte une vue) |
+| `POST /stats/clic` | `events.track` | `TrackEventController` (clic de contact envoyé en arrière-plan ; limite `events` : 30/min par appareil ; sans jeton CSRF, voir D32) |
 
 Middlewares du groupe : `SetLocale`, `EnsureDeviceId`, puis `PreventCachingPersonalPages` (ajoute `Cache-Control: no-store` quand la page affiche un message flash, des erreurs ou des doublons, pour que le service worker ne la garde pas). Grâce à `URL::defaults`, `route('home')` n'a pas besoin du paramètre `locale`.
 
@@ -89,10 +94,25 @@ Middlewares du groupe : `SetLocale`, `EnsureDeviceId`, puis `PreventCachingPerso
 |---|---|---|
 | `app.js` | Composants Alpine `directory` (accueil : liste affichée par tranches de 20 au défilement), `businessPage` (fiche), `addBusinessForm` (ajout), `appShell` (bandeaux hors ligne et installation), enregistrement du service worker | sur toutes les pages |
 | `busy.js` | Anti double clic : un formulaire envoyé bloque ses boutons (roue sur le bouton utilisé) ; un lien `data-busy` ne réagit qu'une fois. Déblocage au retour arrière ou après 20 s | avec `app.js` |
+| `track.js` | Compte les clics sur les liens `data-track` (appel, WhatsApp, itinéraire) avec `navigator.sendBeacon` vers `/stats/clic` ; un échec est ignoré | avec `app.js` |
 | `geo.js` | Distance Haversine, format des distances, recherche sans accents, géolocalisation | avec `app.js` |
 | `map.js` | Cartes Leaflet : accueil, mini-carte, sélection d'un point | à la demande (import dynamique) |
 
 Les textes utilisés par le JavaScript sont passés par `window.utapata.strings` dans le layout.
+
+## Tableau de bord de l'admin
+
+Widgets Filament dans `app/Filament/Widgets` (calculs communs dans `Support/DashboardStats.php`). Les journées sont découpées à l'heure de Bukavu (`config('utapata.timezone')`), l'application restant en UTC.
+
+| Widget | Contenu |
+|---|---|
+| `StatsOverview` | Pharmacies en ligne (+ ajouts des 7 derniers jours), nouvelles fiches sur 30 j (comparées aux 30 j précédents, dont ajoutées sur le terrain), fiches vérifiées, vues et visiteurs uniques sur 30 j, clics de contact sur 30 j et **taux de clic**, éléments à modérer. Rafraîchi toutes les 60 s |
+| `ActivityChart` | Courbe par jour des vues, clics et nouvelles fiches (7, 30 ou 90 jours) |
+| `TopBusinessesTable` | Les 10 fiches les plus vues sur 30 j : vues, appels, WhatsApp, itinéraires, taux de clic |
+| `BusinessesByCommuneChart` | Nombre de pharmacies en ligne par commune |
+| `LatestBusinessesTable` | Les 8 dernières fiches ajoutées, avec statut et origine (terrain ou import) |
+
+**Taux de clic** = clics de contact faits sur la page d'une fiche ÷ vues de cette page. Les clics depuis la liste ou la carte de l'accueil sont comptés dans le total des clics, mais pas dans le taux (ils ne passent pas par une vue de fiche).
 
 ## PWA (mode hors ligne et installation)
 

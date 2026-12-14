@@ -19,4 +19,16 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Fuseau horaire des statistiques
+    |--------------------------------------------------------------------------
+    |
+    | L'application reste en UTC ; seules les journées du tableau de bord
+    | sont découpées à l'heure de Bukavu (UTC+2).
+    |
+    */
+
+    'timezone' => 'Africa/Lubumbashi',
+
 ];

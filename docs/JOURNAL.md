@@ -4,6 +4,20 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-14 — Statistiques du tableau de bord admin (branche `feature/dashboard-stats`)
+
+- **Demande** : voir dans l'admin les chiffres des pharmacies, les nouvelles fiches et le taux de clic.
+- **Constat** : rien n'enregistrait encore les visites ni les clics. Ajout d'une table `business_events` (migration `2026_12_14_115053`) :
+  - une **vue** est comptée à l'ouverture d'une fiche (`BusinessController@show`) ;
+  - un **clic de contact** (Appeler, WhatsApp, Itinéraire, « autre appli de cartes ») est envoyé en arrière-plan par `resources/js/track.js` vers `POST /stats/clic`, depuis la liste, la carte ou la fiche ;
+  - même appareil + même fiche + même action en moins de 30 min = un seul comptage ; robots ignorés ; aucune donnée personnelle (seulement l'empreinte anonyme de l'appareil).
+- **Tableau de bord** (`/admin`), 5 widgets : chiffres clés (pharmacies en ligne, nouvelles fiches sur 30 j, vérifiées, vues et visiteurs uniques, clics et taux de clic, éléments à modérer), courbe d'activité par jour (7/30/90 j), top 10 des fiches les plus vues, pharmacies par commune, dernières fiches ajoutées (terrain ou import). Le widget « compte » de Filament a été retiré (la déconnexion reste dans le menu).
+- **Taux de clic** = clics faits sur la page d'une fiche ÷ vues de la fiche (détail dans ARCHITECTURE.md).
+- **Vérifié** : 59 tests au vert (`BusinessStatisticsTest` : comptage et dédoublonnage des vues, robots, clics et leur source, refus des types inconnus, fiches masquées, attributs `data-track`, contenu des widgets). En local, un clic sur « Appeler » envoie bien `POST /stats/clic` → 204. Le rendu visuel du tableau de bord n'a pas été vu (connexion admin nécessaire).
+- **À la mise en ligne** : lancer `php artisan migrate --force` en SSH (nouvelle table). Les chiffres partent de zéro : les vues d'avant ce jour n'ont pas été enregistrées. Décision D32.
+
+---
+
 ## 2026-12-09 — Mise en ligne de la liste affichée au défilement
 
 - Coupure réseau vers GitHub pendant la fusion : le `git pull` a échoué, donc la fusion n'a pas eu lieu, mais la commande suivante a quand même supprimé la branche locale. Rien de perdu : branche recréée depuis son commit (`3e9e65d`), fusion refaite ensuite (`cf12344`). Leçon : ne pas enchaîner la suppression d'une branche après « ; » ; seulement après la réussite de la fusion et du push.
