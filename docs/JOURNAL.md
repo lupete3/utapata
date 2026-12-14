@@ -4,6 +4,14 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-14 — Mise en ligne des statistiques
+
+- `feature/dashboard-stats` fusionnée dans `main` (`609d226`), 59 tests au vert, branche supprimée en local et sur GitHub ; GitHub Actions a reconstruit `deploy` (`0378593`), puis hPanel le site.
+- **Incident court** : entre la mise à jour du site et la migration, les pages des fiches renvoyaient 500 (table `business_events` absente). Résolu par `php artisan migrate --force` en SSH. Pour la prochaine migration : prévenir avant la fusion et lancer la commande dès l'arrivée de la version (ou rendre le code tolérant à une table absente).
+- Vérifié sur https://utapata.com : fiches en `fr` et `sw` 200, accueil 200 avec les liens `data-track`, `/admin/login` 200, `/stats/clic` refuse un type invalide (422). Une vue de test a été comptée sur la fiche « Angophar ».
+
+---
+
 ## 2026-12-14 — Statistiques du tableau de bord admin (branche `feature/dashboard-stats`)
 
 - **Demande** : voir dans l'admin les chiffres des pharmacies, les nouvelles fiches et le taux de clic.
