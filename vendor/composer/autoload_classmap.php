@@ -19,6 +19,7 @@ return array(
     'App\\Enums\\ReportReason' => $baseDir . '/app/Enums/ReportReason.php',
     'App\\Enums\\ReviewStatus' => $baseDir . '/app/Enums/ReviewStatus.php',
     'App\\Enums\\UserRole' => $baseDir . '/app/Enums/UserRole.php',
+    'App\\Filament\\Actions\\ViewOnSiteAction' => $baseDir . '/app/Filament/Actions/ViewOnSiteAction.php',
     'App\\Filament\\Pages\\ContactSettings' => $baseDir . '/app/Filament/Pages/ContactSettings.php',
     'App\\Filament\\Resources\\Businesses\\BusinessResource' => $baseDir . '/app/Filament/Resources/Businesses/BusinessResource.php',
     'App\\Filament\\Resources\\Businesses\\Pages\\CreateBusiness' => $baseDir . '/app/Filament/Resources/Businesses/Pages/CreateBusiness.php',

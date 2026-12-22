@@ -715,6 +715,7 @@ class ComposerStaticInitddf13e8eab32b69cdf79c8379fe8495a
         'App\\Enums\\ReportReason' => __DIR__ . '/../..' . '/app/Enums/ReportReason.php',
         'App\\Enums\\ReviewStatus' => __DIR__ . '/../..' . '/app/Enums/ReviewStatus.php',
         'App\\Enums\\UserRole' => __DIR__ . '/../..' . '/app/Enums/UserRole.php',
+        'App\\Filament\\Actions\\ViewOnSiteAction' => __DIR__ . '/../..' . '/app/Filament/Actions/ViewOnSiteAction.php',
         'App\\Filament\\Pages\\ContactSettings' => __DIR__ . '/../..' . '/app/Filament/Pages/ContactSettings.php',
         'App\\Filament\\Resources\\Businesses\\BusinessResource' => __DIR__ . '/../..' . '/app/Filament/Resources/Businesses/BusinessResource.php',
         'App\\Filament\\Resources\\Businesses\\Pages\\CreateBusiness' => __DIR__ . '/../..' . '/app/Filament/Resources/Businesses/Pages/CreateBusiness.php',

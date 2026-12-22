@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Enums\BusinessStatus;
+use App\Filament\Actions\ViewOnSiteAction;
 use App\Filament\Resources\Businesses\BusinessResource;
 use App\Models\Business;
 use Filament\Tables\Columns\TextColumn;
@@ -27,7 +28,7 @@ class LatestBusinessesTable extends TableWidget
         return $table
             ->heading('Dernières fiches ajoutées')
             ->query(fn (): Builder => Business::query()
-                ->with('commune')
+                ->with(['category', 'commune'])
                 ->latest()
                 ->limit(self::LIMIT))
             ->paginated(false)
@@ -52,6 +53,9 @@ class LatestBusinessesTable extends TableWidget
                     ->label('Ajoutée')
                     ->since()
                     ->dateTimeTooltip('d/m/Y H:i', timezone: 'Africa/Lubumbashi'),
+            ])
+            ->recordActions([
+                ViewOnSiteAction::make()->iconButton()->tooltip('Voir sur le site'),
             ]);
     }
 }
