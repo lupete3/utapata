@@ -26,7 +26,7 @@ class TrackEventController extends Controller
 
         $business = Business::query()->publiclyVisible()->find($validated['business']);
 
-        if ($business !== null && ! BusinessEvent::isBot($request->userAgent())) {
+        if ($business !== null && BusinessEvent::shouldCount($request)) {
             BusinessEvent::record(
                 $business,
                 BusinessEventType::from($validated['type']),

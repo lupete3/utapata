@@ -4,6 +4,15 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-22 — Bouton « Voir sur le site » dans l'administration (branche `claude/project-thread-pkob3v`)
+
+- **Demande** : ouvrir une fiche publique directement depuis l'administration, pour la vérifier.
+- Bouton « Voir sur le site » (nouvel onglet) dans la liste des fiches, sur leurs pages détail et modification, et dans « Dernières fiches ajoutées » du tableau de bord. Absent pour une fiche masquée ou supprimée, dont la page publique répond 404. Dans la liste, les actions passent au début des lignes : le tableau est très large.
+- **Statistiques** : les vues et clics des administrateurs et modérateurs connectés ne sont plus comptés, pour que ces vérifications ne gonflent pas les chiffres.
+- Aucune migration.
+
+---
+
 ## 2026-12-22 — Bouton WhatsApp pour les avis et plaintes (branche `claude/project-thread-pkob3v`)
 
 - **Demande** : un bouton qui ouvre WhatsApp pour recueillir les avis et les plaintes des visiteurs, avec un numéro modifiable dans l'administration.

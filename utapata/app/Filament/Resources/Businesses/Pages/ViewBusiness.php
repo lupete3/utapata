@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Businesses\Pages;
 
+use App\Filament\Actions\ViewOnSiteAction;
 use App\Filament\Resources\Businesses\BusinessResource;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
@@ -13,6 +14,7 @@ class ViewBusiness extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            ViewOnSiteAction::make(),
             EditAction::make(),
         ];
     }
