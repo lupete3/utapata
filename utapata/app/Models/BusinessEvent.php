@@ -6,6 +6,7 @@ use App\Enums\BusinessEventType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Http\Request;
 
 /**
  * Une vue de fiche ou un clic de contact (appel, WhatsApp, itinéraire), pour les statistiques.
@@ -62,6 +63,14 @@ class BusinessEvent extends Model
         ]);
 
         return true;
+    }
+
+    /**
+     * Ni les robots ni l'équipe (administrateurs et modérateurs qui vérifient une fiche) ne comptent comme des visiteurs.
+     */
+    public static function shouldCount(Request $request): bool
+    {
+        return ! static::isBot($request->userAgent()) && ! $request->user()?->canModerate();
     }
 
     /**

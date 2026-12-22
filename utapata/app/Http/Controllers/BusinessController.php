@@ -31,7 +31,7 @@ class BusinessController extends Controller
             return redirect()->to($business->publicUrl(), 301);
         }
 
-        if (! BusinessEvent::isBot($request->userAgent())) {
+        if (BusinessEvent::shouldCount($request)) {
             BusinessEvent::record($business, BusinessEventType::View, EnsureDeviceId::hashFor($request), 'page');
         }
 
