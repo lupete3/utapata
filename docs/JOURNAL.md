@@ -4,6 +4,15 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-22 — Pharmacie mise en avant sur la carte (branche `claude/project-thread-juihkg`)
+
+- **Demande** : au survol d'une pharmacie, son marqueur change, s'agrandit et affiche les détails sur la carte.
+- **Ordinateur** : survoler une fiche de la liste (ou un marqueur) agrandit le marqueur en rouge et ouvre une bulle : statut, distance, adresse, repère, fiche, itinéraire, appel, WhatsApp. La carte se déplace si la bulle sort du cadre. La bulle reste ouverte jusqu'à la pharmacie suivante, pour pouvoir cliquer dedans.
+- **Téléphone** : pas de survol, donc un bouton « Voir sur la carte » sur chaque fiche. Il ouvre l'onglet Carte centré sur la pharmacie ; le retour à la liste retrouve la fiche.
+- Aucune migration.
+
+---
+
 ## 2026-12-22 — Bouton « Voir sur le site » dans l'administration (branche `claude/project-thread-pkob3v`)
 
 - **Demande** : ouvrir une fiche publique directement depuis l'administration, pour la vérifier.

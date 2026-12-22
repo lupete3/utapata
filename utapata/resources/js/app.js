@@ -23,6 +23,12 @@ const LIST_PAGE_SIZE = 20;
 const LIST_PRELOAD_MARGIN_PX = 600;
 
 /**
+ * Temps d'arrêt sur une pharmacie de la liste avant de la montrer sur la carte : évite que la carte
+ * s'agite quand le pointeur ne fait que traverser la liste.
+ */
+const HOVER_DELAY_MS = 120;
+
+/**
  * Observateurs du bas de liste, gardés hors des données Alpine (un objet du navigateur
  * enveloppé dans la réactivité d'Alpine ne fonctionne plus).
  */
@@ -55,6 +61,9 @@ Alpine.data('directory', () => ({
     locationError: '',
     mapMessage: strings().mapLoading,
     map: null,
+    mapLoading: null,
+    activeId: null,
+    hoverTimer: null,
     strings: strings(),
 
     init() {
@@ -178,8 +187,42 @@ Alpine.data('directory', () => ({
         }
     },
 
+    /**
+     * Survol (ou focus clavier) d'une pharmacie de la liste, quand la carte est affichée à côté.
+     */
+    previewOnMap(item) {
+        this.cancelPreview();
+
+        if (item.lat === null || !this.map || this.$refs.map.offsetParent === null) {
+            return;
+        }
+
+        this.hoverTimer = setTimeout(() => this.map.highlight(item.id), HOVER_DELAY_MS);
+    },
+
+    cancelPreview() {
+        clearTimeout(this.hoverTimer);
+    },
+
+    /**
+     * Équivalent du survol au toucher : ouvre l'onglet Carte, centré sur la pharmacie.
+     */
+    async openOnMap(item) {
+        this.view = 'map';
+        await this.renderMap();
+        this.$refs.map.scrollIntoView({ block: 'center' });
+        this.map?.highlight(item.id, { centered: true });
+    },
+
+    /**
+     * Retour à la liste : on retrouve la pharmacie qu'on regardait sur la carte.
+     */
     showList() {
         this.view = 'list';
+
+        if (this.activeId !== null) {
+            this.$nextTick(() => document.getElementById(`pharmacie-${this.activeId}`)?.scrollIntoView({ block: 'center' }));
+        }
     },
 
     showMap() {
@@ -189,15 +232,22 @@ Alpine.data('directory', () => ({
 
     async renderMap() {
         if (this.map) {
-            this.$nextTick(() => this.map.refresh());
+            await this.$nextTick();
+            this.map.refresh();
 
             return;
         }
 
+        // Un seul chargement à la fois : une deuxième carte effacerait la première.
+        this.mapLoading ??= this.createMap().finally(() => (this.mapLoading = null));
+        await this.mapLoading;
+    },
+
+    async createMap() {
         try {
             const { createDirectoryMap } = await loadMap();
             await this.$nextTick();
-            this.map = createDirectoryMap(this.$refs.map, BUKAVU_CENTER, strings());
+            this.map = createDirectoryMap(this.$refs.map, BUKAVU_CENTER, strings(), (id) => (this.activeId = id));
             this.map.showItems(this.results);
             if (this.position) {
                 this.map.showUser(this.position);

@@ -45,6 +45,15 @@ class PublicHomeTest extends TestCase
         $response->assertSee('Afficher plus');
     }
 
+    public function test_list_items_can_be_shown_on_the_map(): void
+    {
+        $this->get('/fr')
+            ->assertOk()
+            ->assertSee('x-on:mouseenter="previewOnMap(item)"', false)
+            ->assertSee('x-on:click="openOnMap(item)"', false)
+            ->assertSee('Voir sur la carte');
+    }
+
     public function test_unknown_language_returns_not_found(): void
     {
         $this->get('/de')->assertNotFound();

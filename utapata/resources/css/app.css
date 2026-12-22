@@ -70,10 +70,43 @@
     background: var(--color-lake-600);
     border: 3px solid white;
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+    transition: transform 0.15s ease-out, background-color 0.15s ease-out;
 }
 
 .utapata-pin--unverified {
     background: #d97706;
+}
+
+/* Pharmacie mise en avant : agrandie en gardant la pointe au même endroit. */
+.utapata-pin--active {
+    transform: translateY(-10px) rotate(-45deg) scale(1.8);
+    background: #dc2626;
+}
+
+.utapata-popup__name {
+    display: block;
+    padding-right: 0.75rem;
+    font-size: 0.9375rem;
+}
+
+.utapata-popup__badges {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+}
+
+.utapata-popup__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+    margin-top: 0.375rem;
+}
+
+.leaflet-container .utapata-popup__links a {
+    padding: 0.25rem 0;
+    font-weight: 600;
+    color: var(--color-lake-700);
 }
 
 .utapata-me {
@@ -113,6 +146,10 @@ a.is-busy {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .utapata-pin {
+        transition: none;
+    }
+
     .is-busy::after {
         animation-duration: 2s;
     }
