@@ -4,6 +4,17 @@ Chaque étape du projet est notée ici : la date, ce qui a été fait, pourquoi,
 
 ---
 
+## 2026-12-22 — Bouton WhatsApp pour les avis et plaintes (branche `claude/project-thread-pkob3v`)
+
+- **Demande** : un bouton qui ouvre WhatsApp pour recueillir les avis et les plaintes des visiteurs, avec un numéro modifiable dans l'administration.
+- **Site** : bouton rond WhatsApp en bas à droite de toutes les pages publiques (au-dessus de « Ajouter une pharmacie » sur l'accueil) et lien « Un avis, une plainte ? » en pied de page, en `fr`, `sw` et `en`. La discussion s'ouvre avec un message déjà commencé.
+- **Administration** : page « Contact WhatsApp » (`/admin/contact-whatsapp`), réservée au rôle `admin`. Formats acceptés : `243…`, `+243…`, `00243…`, `09…`. Un champ vide masque le bouton.
+- **Base** : nouvelle table `settings` (migration `2026_12_22_120000`), qui ne touche à aucune table existante. Numéro par défaut dans `config/utapata.php`.
+- **Vérifié** : 66 tests au vert, lancés sur une instance MySQL temporaire (`utapata_testing` n'existe pas sur ce PC) ; bouton vu en local sur ordinateur et téléphone ; changement de numéro fait dans l'admin d'une copie de test et repris par le site.
+- **À la mise en ligne** : lancer `php artisan migrate --force` en SSH. Avant la migration, le site reste en ligne avec le numéro par défaut (leçon de l'incident du 14 décembre) ; seul l'enregistrement dans l'admin échoue. Décision D33.
+
+---
+
 ## 2026-12-14 — Mise en ligne des statistiques
 
 - `feature/dashboard-stats` fusionnée dans `main` (`609d226`), 59 tests au vert, branche supprimée en local et sur GitHub ; GitHub Actions a reconstruit `deploy` (`0378593`), puis hPanel le site.

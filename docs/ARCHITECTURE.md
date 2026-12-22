@@ -57,6 +57,9 @@ quartiers ──┘        │
 ### `business_events` — statistiques
 Une ligne par vue de fiche (`view`) ou clic de contact (`call`, `whatsapp`, `directions`), avec la source du clic (`list`, `map`, `page`), l'empreinte anonyme de l'appareil et la date. Pas de `updated_at`. Le même appareil ne compte qu'une fois la même action sur la même fiche par tranche de 30 minutes ; les robots (Googlebot, aperçus WhatsApp…) ne sont pas comptés.
 
+### `settings` — réglages du site
+Une ligne par réglage (`key`, `value`), lue avec `Setting::valueOf()`. Réglage absent, ou table pas encore créée : valeur par défaut de `config/utapata.php`. Aujourd'hui : `support_whatsapp`, le numéro du bouton « avis et plaintes », modifiable par un administrateur dans `/admin/contact-whatsapp` (vide = bouton masqué).
+
 ### Utilisateurs
 `users.role` : `admin`, `moderator`, `owner`, `contributor` (défaut). `users.locale` : langue préférée (`fr` par défaut).
 
