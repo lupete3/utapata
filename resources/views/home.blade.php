@@ -51,7 +51,9 @@
 
                 <ul class="flex flex-col gap-3">
                     <template x-for="item in visibleResults" x-bind:key="item.id">
-                        <li class="rounded-2xl border border-line bg-white p-4 shadow-xs">
+                        <li x-bind:id="'pharmacie-' + item.id" class="rounded-2xl border bg-white p-4 shadow-xs transition-colors"
+                            x-bind:class="activeId === item.id ? 'border-lake-500 ring-2 ring-lake-100' : 'border-line'"
+                            x-on:mouseenter="previewOnMap(item)" x-on:mouseleave="cancelPreview()" x-on:focusin="previewOnMap(item)">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <a x-bind:href="item.url" class="text-base font-bold text-ink hover:text-lake-700" x-text="item.name"></a>
@@ -71,6 +73,7 @@
                                 <a x-show="item.tel" x-bind:href="item.tel" class="btn-ghost" data-track="call" x-bind:data-business="item.id" data-source="list">{{ __('Appeler') }}</a>
                                 <a x-show="item.whatsapp" x-bind:href="item.whatsapp" target="_blank" rel="noopener" class="btn-ghost" data-track="whatsapp" x-bind:data-business="item.id" data-source="list">WhatsApp</a>
                                 <a x-bind:href="item.url" class="btn-ghost" data-busy>{{ __('Détails') }}</a>
+                                <button type="button" x-show="item.lat !== null" x-on:click="openOnMap(item)" class="btn-ghost lg:hidden">{{ __('Voir sur la carte') }}</button>
                             </div>
                         </li>
                     </template>
