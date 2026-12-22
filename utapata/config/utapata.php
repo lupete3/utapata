@@ -31,4 +31,16 @@ return [
 
     'timezone' => 'Africa/Lubumbashi',
 
+    /*
+    |--------------------------------------------------------------------------
+    | WhatsApp des avis et plaintes
+    |--------------------------------------------------------------------------
+    |
+    | Numéro par défaut du bouton WhatsApp du site. Dès qu'un numéro est
+    | enregistré dans l'administration (Contact WhatsApp), il le remplace.
+    |
+    */
+
+    'support_whatsapp' => '243978333654',
+
 ];
